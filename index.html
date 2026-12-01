@@ -3,131 +3,233 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ระบบยืม-คืนอุปกรณ์วิทยาศาสตร์</title>
+  <title>SCI-LAB HUB | ระบบยืม-คืนอุปกรณ์วิทยาศาสตร์สุดล้ำ</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
   <style>
-    body { font-family: 'Prompt', sans-serif; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #f3f5ff;
+      background-image: radial-gradient(#c7d2fe 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+    }
+    .font-display { font-family: 'Fredoka', 'Prompt', sans-serif; }
+
+    /* ตัวการ์ตูนดุ๊กดิ๊ก Animations */
+    @keyframes float-bounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(-3deg); }
+      75% { transform: translateY(-5px) rotate(3deg); }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-10deg) scale(1.08); }
+      40% { transform: rotate(10deg) scale(1.08); }
+      60% { transform: rotate(-6deg) scale(1.04); }
+      80% { transform: rotate(6deg) scale(1.04); }
+    }
+    @keyframes blink-eyes {
+      0%, 90%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    @keyframes bubble-rise {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      40% { opacity: 1; }
+      100% { transform: translateY(-28px) scale(1.2); opacity: 0; }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes blob-move {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(25px, -30px) scale(1.08); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    .mascot-float { animation: float-bounce 3.2s ease-in-out infinite; }
+    .mascot-wiggle { animation: wiggle 0.6s ease-in-out; }
+    .mascot-wiggle-loop { animation: wiggle 2.5s ease-in-out infinite; }
+    .eye-blink { transform-origin: center; animation: blink-eyes 4s infinite; }
+    .bubble-1 { animation: bubble-rise 2.2s infinite ease-in; }
+    .bubble-2 { animation: bubble-rise 2.8s infinite ease-in 0.8s; }
+    .bubble-3 { animation: bubble-rise 2.5s infinite ease-in 1.5s; }
+    .orbit-spin { transform-origin: center; animation: spin-slow 10s linear infinite; }
+    .bg-blob { animation: blob-move 9s ease-in-out infinite; }
+
+    /* ปุ่มสไตล์ Tactile 3D กดสนุก */
+    .btn-pop {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.2);
+    }
+    .btn-pop:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.22);
+    }
+    .btn-pop:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.2);
+    }
   </style>
 </head>
-<body class="bg-slate-100 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col text-slate-800 selection:bg-fuchsia-500 selection:text-white">
 
   <!-- =====================================================================
        SECTION 1: หน้าเข้าสู่ระบบ & ลงทะเบียน (AUTH SCREEN)
   ====================================================================== -->
-  <div id="auth-screen" class="flex-grow flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-slate-200">
-      <div class="bg-blue-900 p-6 text-center text-white">
-        <div class="w-16 h-16 bg-blue-800 rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner text-3xl">
-          🔬
+  <div id="auth-screen" class="relative flex-grow flex items-center justify-center p-4 overflow-hidden bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500">
+    <!-- รูปทรงลอยตกแต่งพื้นหลัง -->
+    <div class="bg-blob absolute -top-16 -left-16 w-72 h-72 bg-cyan-400/30 rounded-full blur-2xl pointer-events-none"></div>
+    <div class="bg-blob absolute bottom-10 -right-16 w-80 h-80 bg-amber-300/30 rounded-full blur-2xl pointer-events-none" style="animation-delay: 2s;"></div>
+
+    <div class="relative z-10 bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-2xl w-full max-w-md overflow-hidden border-4 border-white/60">
+      
+      <!-- Header พร้อมตัวการ์ตูนน้องบีกเกอร์ดุ๊กดิ๊ก -->
+      <div class="bg-gradient-to-r from-violet-600 via-fuchsia-600 to-orange-500 p-6 text-center text-white relative overflow-hidden">
+        <!-- ตัวการ์ตูน SVG น้องบีกเกอร์ -->
+        <div class="w-24 h-24 mx-auto mb-1 mascot-float cursor-pointer" onclick="this.classList.toggle('mascot-wiggle')" title="จิ้มน้องบีกเกอร์สิ!">
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+            <!-- ฟองอากาศลอยปุดๆ -->
+            <circle cx="52" cy="32" r="4" fill="#67e8f9" class="bubble-1"/>
+            <circle cx="66" cy="28" r="5" fill="#fde047" class="bubble-2"/>
+            <circle cx="58" cy="24" r="3" fill="#f472b6" class="bubble-3"/>
+            <!-- ขวดรูปชมพู่ -->
+            <path d="M46 25 H74 V33 H68 L92 88 C95 95 90 103 82 103 H38 C30 103 25 95 28 88 L52 33 H46 Z" fill="#ffffff" stroke="#1e1b4b" stroke-width="4" stroke-linejoin="round"/>
+            <!-- น้ำยาสีสันสดใสข้างใน -->
+            <path d="M35 72 Q60 65 85 72 L90 87 C92 93 88 99 81 99 H39 C32 99 28 93 30 87 Z" fill="#22d3ee"/>
+            <path d="M32 82 Q60 88 88 82 L90 87 C92 93 88 99 81 99 H39 C32 99 28 93 30 87 Z" fill="#a855f7" opacity="0.65"/>
+            <!-- ตากะพริบดุ๊กดิ๊ก -->
+            <g class="eye-blink">
+              <circle cx="50" cy="62" r="4.5" fill="#1e1b4b"/>
+              <circle cx="48.5" cy="60.5" r="1.5" fill="#ffffff"/>
+              <circle cx="70" cy="62" r="4.5" fill="#1e1b4b"/>
+              <circle cx="68.5" cy="60.5" r="1.5" fill="#ffffff"/>
+            </g>
+            <!-- แก้มแดง + รอยยิ้ม -->
+            <ellipse cx="42" cy="68" rx="4" ry="2.5" fill="#fb7185" opacity="0.8"/>
+            <ellipse cx="78" cy="68" rx="4" ry="2.5" fill="#fb7185" opacity="0.8"/>
+            <path d="M55 68 Q60 74 65 68" fill="none" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
         </div>
-        <h1 class="text-xl font-bold tracking-wide">ระบบยืม-คืนอุปกรณ์วิทยาศาสตร์</h1>
-        <p class="text-blue-200 text-sm mt-1">กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</p>
+
+        <span class="inline-block bg-white/20 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-0.5 rounded-full tracking-wider uppercase mb-1">
+          ✨ Smart Science Lab
+        </span>
+        <h1 class="text-2xl font-extrabold tracking-tight drop-shadow">ระบบยืม-คืนอุปกรณ์วิทย์</h1>
+        <p class="text-white/90 text-xs mt-0.5 font-medium">กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</p>
       </div>
 
       <!-- Tab Switcher -->
-      <div class="flex border-b border-slate-200 bg-slate-50">
-        <button id="tab-login" onclick="switchAuthTab('login')" class="w-1/2 py-3.5 text-sm font-semibold text-blue-900 border-b-2 border-blue-900 bg-white transition">
-          เข้าสู่ระบบ
+      <div class="p-2 bg-slate-100 flex gap-2">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="w-1/2 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-violet-600 to-indigo-600 shadow-md flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="log-in" class="w-4 h-4"></i> เข้าสู่ระบบ
         </button>
-        <button id="tab-register" onclick="switchAuthTab('register')" class="w-1/2 py-3.5 text-sm font-semibold text-slate-500 hover:text-blue-900 transition">
-          ลงทะเบียนใหม่
+        <button id="tab-register" onclick="switchAuthTab('register')" class="w-1/2 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-white/70 flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="user-plus" class="w-4 h-4"></i> ลงทะเบียนใหม่
         </button>
       </div>
 
       <!-- Form 1: Login -->
       <form id="form-login" onsubmit="handleLogin(event)" class="p-6 space-y-4">
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">รหัสนักเรียน / ชื่อผู้ใช้งาน (Username)</label>
-          <input type="text" id="login-username" required placeholder="เช่น 65001 หรือ admin"
-            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wide">รหัสนักเรียน / ชื่อผู้ใช้งาน</label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 text-violet-500 absolute left-3.5 top-3"></i>
+            <input type="text" id="login-username" required placeholder="เช่น 65001 หรือ admin"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-violet-500 focus:ring-4 focus:ring-violet-500/15 outline-none text-sm font-medium transition">
+          </div>
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">รหัสผ่าน (Password)</label>
-          <input type="password" id="login-password" required placeholder="••••••••"
-            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wide">รหัสผ่าน (Password)</label>
+          <div class="relative">
+            <i data-lucide="key-round" class="w-4 h-4 text-fuchsia-500 absolute left-3.5 top-3"></i>
+            <input type="password" id="login-password" required placeholder="••••••••"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-fuchsia-500 focus:ring-4 focus:ring-fuchsia-500/15 outline-none text-sm font-medium transition">
+          </div>
         </div>
-        <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-2.5 rounded-lg shadow transition">
-          เข้าสู่ระบบ
+        <button type="submit" class="btn-pop w-full bg-gradient-to-r from-violet-600 via-fuchsia-600 to-pink-500 text-white font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+          <i data-lucide="rocket" class="w-4 h-4"></i> เข้าสู่ห้องทดลองเลย!
         </button>
       </form>
 
       <!-- Form 2: Register (RBAC) -->
-      <form id="form-register" onsubmit="handleRegister(event)" class="p-6 space-y-4 hidden">
+      <form id="form-register" onsubmit="handleRegister(event)" class="p-6 space-y-3.5 hidden max-h-[68vh] overflow-y-auto">
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1.5">ประเภทผู้ใช้งาน (สิทธิ์การใช้งาน)</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">เลือกบทบาทผู้ใช้งาน (Role)</label>
           <div class="grid grid-cols-3 gap-2">
             <label class="cursor-pointer">
               <input type="radio" name="role" value="Student" checked onchange="toggleRoleFields()" class="peer sr-only">
-              <div class="text-center py-2 px-2 rounded-lg border border-slate-300 peer-checked:bg-blue-50 peer-checked:border-blue-600 peer-checked:text-blue-900 text-xs font-medium transition">
-                👨‍🎓 นักเรียน
+              <div class="text-center py-2.5 px-1 rounded-xl border-2 border-slate-200 peer-checked:bg-cyan-50 peer-checked:border-cyan-500 peer-checked:text-cyan-800 text-xs font-bold transition shadow-sm">
+                <div class="text-lg mb-0.5">🎒</div>นักเรียน
               </div>
             </label>
             <label class="cursor-pointer">
               <input type="radio" name="role" value="Teacher" onchange="toggleRoleFields()" class="peer sr-only">
-              <div class="text-center py-2 px-2 rounded-lg border border-slate-300 peer-checked:bg-blue-50 peer-checked:border-blue-600 peer-checked:text-blue-900 text-xs font-medium transition">
-                👩‍🏫 คุณครู
+              <div class="text-center py-2.5 px-1 rounded-xl border-2 border-slate-200 peer-checked:bg-emerald-50 peer-checked:border-emerald-500 peer-checked:text-emerald-800 text-xs font-bold transition shadow-sm">
+                <div class="text-lg mb-0.5">👩‍🏫</div>คุณครู
               </div>
             </label>
             <label class="cursor-pointer">
               <input type="radio" name="role" value="Admin" onchange="toggleRoleFields()" class="peer sr-only">
-              <div class="text-center py-2 px-2 rounded-lg border border-slate-300 peer-checked:bg-blue-50 peer-checked:border-blue-600 peer-checked:text-blue-900 text-xs font-medium transition">
-                🛡️ ผู้ดูแลอุปกรณ์
+              <div class="text-center py-2.5 px-1 rounded-xl border-2 border-slate-200 peer-checked:bg-amber-50 peer-checked:border-amber-500 peer-checked:text-amber-800 text-xs font-bold transition shadow-sm">
+                <div class="text-lg mb-0.5">🧪</div>ผู้ดูแล Lab
               </div>
             </label>
           </div>
         </div>
 
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อ - นามสกุล (พร้อมคำนำหน้า)</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อ - นามสกุล (พร้อมคำนำหน้า)</label>
           <input type="text" id="reg-fullname" required placeholder="เช่น นายธนากร ใจดี"
-            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+            class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-violet-500 outline-none text-sm">
         </div>
 
         <div id="field-student">
-          <label class="block text-sm font-medium text-slate-700 mb-1">ระดับชั้น / ห้องเรียน</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ระดับชั้น / ห้องเรียน</label>
           <input type="text" id="reg-classroom" placeholder="เช่น ม.5/1"
-            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+            class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-cyan-500 outline-none text-sm">
         </div>
 
         <div id="field-teacher" class="hidden">
-          <label class="block text-sm font-medium text-slate-700 mb-1">สาขาวิชาที่สอน</label>
-          <select id="reg-department" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 outline-none text-sm bg-white">
-            <option value="ฟิสิกส์">สาขาฟิสิกส์</option>
-            <option value="เคมี">สาขาเคมี</option>
-            <option value="ชีววิทยา">สาขาชีววิทยา</option>
-            <option value="วิทยาศาสตร์ทั่วไป">วิทยาศาสตร์ทั่วไป / โลกและดาราศาสตร์</option>
+          <label class="block text-xs font-bold text-slate-700 mb-1">สาขาวิชาที่สอน</label>
+          <select id="reg-department" class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-emerald-500 outline-none text-sm bg-white">
+            <option value="ฟิสิกส์">⚡ สาขาฟิสิกส์</option>
+            <option value="เคมี">🧪 สาขาเคมี</option>
+            <option value="ชีววิทยา">🧬 สาขาชีววิทยา</option>
+            <option value="วิทยาศาสตร์ทั่วไป">🪐 วิทยาศาสตร์ทั่วไป / โลกและดาราศาสตร์</option>
           </select>
         </div>
 
         <div id="field-secret-code" class="hidden">
-          <label class="block text-sm font-medium text-amber-700 mb-1">รหัสยืนยันสิทธิ์บุคลากร (ติดต่อห้องพักครูวิทย์)</label>
-          <input type="password" id="reg-secret" placeholder="กรอกรหัสยืนยันสิทธิ์"
-            class="w-full px-3.5 py-2 rounded-lg border border-amber-300 bg-amber-50 focus:ring-2 focus:ring-amber-500 outline-none text-sm">
+          <label class="block text-xs font-bold text-amber-700 mb-1">🔐 รหัสยืนยันสิทธิ์บุคลากร (ติดต่อห้องพักครูวิทย์)</label>
+          <input type="password" id="reg-secret" placeholder="กรอกรหัสลับบุคลากร"
+            class="w-full px-3.5 py-2 rounded-xl border-2 border-amber-300 bg-amber-50 focus:border-amber-500 outline-none text-sm">
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label id="label-username" class="block text-sm font-medium text-slate-700 mb-1">รหัสนักเรียน (Username)</label>
+            <label id="label-username" class="block text-xs font-bold text-slate-700 mb-1">รหัสนักเรียน</label>
             <input type="text" id="reg-username" required placeholder="เช่น 65001"
-              class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+              class="w-full px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-violet-500 outline-none text-sm">
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">เบอร์โทรศัพท์ติดต่อ</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">เบอร์โทรศัพท์</label>
             <input type="tel" id="reg-phone" required placeholder="08X-XXX-XXXX"
-              class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+              class="w-full px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-violet-500 outline-none text-sm">
           </div>
         </div>
 
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">ตั้งรหัสผ่าน (Password)</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ตั้งรหัสผ่าน (Password)</label>
           <input type="password" id="reg-password" required minlength="4" placeholder="อย่างน้อย 4 ตัวอักษร"
-            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+            class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-violet-500 outline-none text-sm">
         </div>
 
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg shadow transition">
-          ยืนยันการลงทะเบียน
+        <button type="submit" class="btn-pop w-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold py-2.5 rounded-xl text-sm flex items-center justify-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4"></i> ยืนยันการสมัครสมาชิก
         </button>
       </form>
     </div>
@@ -137,26 +239,38 @@
        SECTION 2: หน้าหลักระบบยืม-คืน (MAIN APP SCREEN)
   ====================================================================== -->
   <div id="app-screen" class="hidden flex-col min-h-screen">
-    <!-- Top Navbar -->
-    <nav class="bg-blue-900 text-white shadow-md sticky top-0 z-30">
+    <!-- Top Navbar สีสันสดใส -->
+    <nav class="bg-gradient-to-r from-indigo-700 via-violet-700 to-fuchsia-600 text-white shadow-lg sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
         <div class="flex items-center space-x-3">
-          <span class="text-2xl">🔬</span>
+          <!-- มาสคอตจิ๋วดุ๊กดิ๊กบน Navbar -->
+          <div class="w-11 h-11 bg-white/15 backdrop-blur-md rounded-2xl p-1.5 flex items-center justify-center border border-white/30 mascot-wiggle-loop">
+            <svg viewBox="0 0 64 64" class="w-full h-full">
+              <circle cx="32" cy="32" r="7" fill="#fde047"/>
+              <ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#67e8f9" stroke-width="3" transform="rotate(30 32 32)"/>
+              <ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#f472b6" stroke-width="3" transform="rotate(-30 32 32)"/>
+              <ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#ffffff" stroke-width="3" transform="rotate(90 32 32)"/>
+            </svg>
+          </div>
           <div>
-            <h1 class="font-bold text-base md:text-lg leading-tight">ระบบคลังอุปกรณ์วิทยาศาสตร์</h1>
-            <p id="nav-user-info" class="text-xs text-blue-200"></p>
+            <div class="flex items-center gap-2">
+              <h1 class="font-extrabold text-base md:text-xl tracking-tight">SCI-LAB HUB</h1>
+              <span class="hidden sm:inline-block bg-amber-400 text-slate-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full">SCHOOL LAB</span>
+            </div>
+            <p id="nav-user-info" class="text-xs text-indigo-100 font-medium"></p>
           </div>
         </div>
-        <div class="flex items-center space-x-3">
-          <span id="nav-role-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold"></span>
-          <button onclick="logout()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs px-3 py-1.5 rounded-lg transition">
-            ออกจากระบบ
+
+        <div class="flex items-center space-x-2.5">
+          <span id="nav-role-badge" class="px-3 py-1 rounded-full text-xs font-extrabold shadow-sm"></span>
+          <button onclick="logout()" class="bg-white/15 hover:bg-rose-500 text-white text-xs font-bold px-3 py-2 rounded-xl border border-white/25 flex items-center gap-1.5 transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">ออกจากระบบ</span>
           </button>
         </div>
       </div>
 
       <!-- Dynamic RBAC Navigation Tabs -->
-      <div class="bg-blue-950/50 border-t border-blue-800">
+      <div class="bg-black/15 backdrop-blur-sm">
         <div class="max-w-7xl mx-auto px-4 flex space-x-2 overflow-x-auto py-2" id="rbac-menu-container"></div>
       </div>
     </nav>
@@ -164,42 +278,80 @@
     <!-- Main Content Area -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
 
+      <!-- แบนเนอร์ทักทายพร้อมน้องบีกเกอร์ -->
+      <div class="mb-6 bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 rounded-3xl p-4 sm:p-5 text-white shadow-lg flex items-center justify-between overflow-hidden relative">
+        <div class="relative z-10 space-y-1">
+          <span class="bg-white/20 text-xs font-bold px-2.5 py-0.5 rounded-full">👋 ยินดีต้อนรับสู่ห้องปฏิบัติการวิทยาศาสตร์</span>
+          <h2 id="welcome-banner-title" class="text-lg sm:text-xl font-extrabold">พร้อมสำหรับการทดลองวันนี้หรือยัง?</h2>
+          <p class="text-xs sm:text-sm text-cyan-100">อย่าลืมถ่ายรูปอุปกรณ์ <b>"ก่อนใช้"</b> และ <b>"หลังใช้"</b> ทุกครั้งเพื่อช่วยกันดูแลห้องวิทย์นะ!</p>
+        </div>
+        <!-- การ์ตูนน้องอะตอมหมุนดุ๊กดิ๊ก -->
+        <div class="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 mascot-float">
+          <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+            <g class="orbit-spin">
+              <ellipse cx="50" cy="50" rx="42" ry="16" fill="none" stroke="#fde047" stroke-width="3.5" transform="rotate(25 50 50)"/>
+              <ellipse cx="50" cy="50" rx="42" ry="16" fill="none" stroke="#67e8f9" stroke-width="3.5" transform="rotate(-25 50 50)"/>
+              <circle cx="88" cy="36" r="4" fill="#ffffff"/>
+              <circle cx="14" cy="64" r="4" fill="#f472b6"/>
+            </g>
+            <circle cx="50" cy="50" r="18" fill="#ffffff" stroke="#1e1b4b" stroke-width="3"/>
+            <g class="eye-blink">
+              <circle cx="44" cy="48" r="2.5" fill="#1e1b4b"/>
+              <circle cx="56" cy="48" r="2.5" fill="#1e1b4b"/>
+            </g>
+            <path d="M46 54 Q50 58 54 54" fill="none" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
       <!-- VIEW 1: คลังอุปกรณ์ & ยืมของ -->
       <section id="view-catalog" class="hidden space-y-6">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-          <div class="flex flex-wrap gap-2 w-full md:w-auto">
-            <input type="text" id="search-input" onkeyup="filterEquipment()" placeholder="🔍 ค้นหาชื่ออุปกรณ์..." 
-              class="px-4 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 outline-none w-full sm:w-64">
+        <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3 bg-white p-4 rounded-2xl shadow-sm border-2 border-indigo-100">
+          <div class="flex flex-col sm:flex-row gap-2.5 flex-grow">
+            <div class="relative flex-grow sm:max-w-xs">
+              <i data-lucide="search" class="w-4 h-4 text-indigo-500 absolute left-3.5 top-3"></i>
+              <input type="text" id="search-input" onkeyup="filterEquipment()" placeholder="ค้นหาชื่ออุปกรณ์วิทยาศาสตร์..." 
+                class="w-full pl-10 pr-4 py-2 rounded-xl border-2 border-slate-200 text-sm font-medium focus:border-indigo-500 outline-none">
+            </div>
             <select id="category-filter" onchange="filterEquipment()" 
-              class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-600 outline-none">
-              <option value="ALL">ทุกหมวดหมู่</option>
-              <option value="ฟิสิกส์">ฟิสิกส์</option>
-              <option value="เคมี">เคมี</option>
-              <option value="ชีววิทยา">ชีววิทยา</option>
-              <option value="วิทยาศาสตร์ทั่วไป">วิทยาศาสตร์ทั่วไป</option>
+              class="px-3.5 py-2 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-700 bg-slate-50 focus:border-indigo-500 outline-none">
+              <option value="ALL">🌈 ทุกหมวดหมู่</option>
+              <option value="ฟิสิกส์">⚡ ฟิสิกส์</option>
+              <option value="เคมี">🧪 เคมี</option>
+              <option value="ชีววิทยา">🧬 ชีววิทยา</option>
+              <option value="วิทยาศาสตร์ทั่วไป">🪐 วิทยาศาสตร์ทั่วไป</option>
             </select>
           </div>
-          <div class="flex gap-2 w-full md:w-auto">
-            <button onclick="loadData()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2.5 rounded-lg text-sm font-medium transition">
-              🔄 รีเฟรชสต็อก
+          <div class="flex gap-2.5">
+            <button onclick="loadData()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i> รีเฟรช
             </button>
-            <button id="btn-open-cart" onclick="openCartModal()" class="flex-grow md:flex-grow-0 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-lg shadow flex items-center justify-center space-x-2 transition">
-              <span>🛒 ตะกร้ายืมอุปกรณ์</span>
-              <span id="cart-count" class="bg-white text-emerald-700 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            <button id="btn-open-cart" onclick="openCartModal()" class="btn-pop flex-grow md:flex-grow-0 bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500 text-white font-extrabold px-5 py-2.5 rounded-xl flex items-center justify-center space-x-2">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span>ตะกร้ายืมของ</span>
+              <span id="cart-count" class="bg-white text-orange-600 text-xs font-black px-2.5 py-0.5 rounded-full shadow-inner">0</span>
             </button>
           </div>
         </div>
-        <div id="equipment-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <div id="equipment-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </section>
 
       <!-- VIEW 2: รายการยืม-คืน & อัปโหลดรูปภาพ -->
       <section id="view-my-requests" class="hidden space-y-4">
-        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex justify-between items-center">
-          <div>
-            <h2 id="my-requests-title" class="text-lg font-bold text-slate-800">รายการยืมอุปกรณ์ของฉัน</h2>
-            <p class="text-xs text-slate-500">อัปโหลดรูปภาพก่อนใช้เมื่อรับของ และรูปหลังใช้เมื่อส่งคืนทุกครั้ง</p>
+        <div class="bg-white p-4 rounded-2xl shadow-sm border-2 border-indigo-100 flex justify-between items-center">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center">
+              <i data-lucide="camera" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 id="my-requests-title" class="text-lg font-extrabold text-slate-800">รายการยืมอุปกรณ์ของฉัน</h2>
+              <p class="text-xs text-slate-500">กดแนบรูปถ่ายอุปกรณ์ก่อนใช้ (ตอนรับของ) และหลังใช้ (ก่อนคืน)</p>
+            </div>
           </div>
-          <button onclick="loadData()" class="text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg">🔄 รีเฟรชข้อมูล</button>
+          <button onclick="loadData()" class="text-sm bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i> อัปเดต
+          </button>
         </div>
         <div id="my-transactions-list" class="space-y-4"></div>
       </section>
@@ -207,24 +359,43 @@
       <!-- VIEW 3: แผงควบคุมครูผู้ดูแลอุปกรณ์ (Admin) -->
       <section id="view-admin" class="hidden space-y-6">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl">
-            <p class="text-xs text-amber-700 font-semibold">⏳ รออนุมัติการยืม</p>
-            <p id="stat-pending" class="text-2xl font-bold text-amber-900 mt-1">0 รายการ</p>
+          <div class="bg-gradient-to-br from-amber-400 to-orange-500 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-100">รออนุมัติการยืม</p>
+              <p id="stat-pending" class="text-3xl font-black mt-1">0 รายการ</p>
+            </div>
+            <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
+              <i data-lucide="clock" class="w-7 h-7"></i>
+            </div>
           </div>
-          <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl">
-            <p class="text-xs text-blue-700 font-semibold">🔬 กำลังใช้งาน</p>
-            <p id="stat-inuse" class="text-2xl font-bold text-blue-900 mt-1">0 รายการ</p>
+          <div class="bg-gradient-to-br from-cyan-500 to-blue-600 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-cyan-100">กำลังใช้งานในห้องเรียน</p>
+              <p id="stat-inuse" class="text-3xl font-black mt-1">0 รายการ</p>
+            </div>
+            <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
+              <i data-lucide="flask-conical" class="w-7 h-7"></i>
+            </div>
           </div>
-          <div class="bg-purple-50 border border-purple-200 p-4 rounded-xl">
-            <p class="text-xs text-purple-700 font-semibold">📸 รอตรวจรับคืน (แนบรูปแล้ว)</p>
-            <p id="stat-returning" class="text-2xl font-bold text-purple-900 mt-1">0 รายการ</p>
+          <div class="bg-gradient-to-br from-fuchsia-500 to-purple-600 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-fuchsia-100">รอตรวจรับคืน (แนบรูปแล้ว)</p>
+              <p id="stat-returning" class="text-3xl font-black mt-1">0 รายการ</p>
+            </div>
+            <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-7 h-7"></i>
+            </div>
           </div>
         </div>
 
-        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4">
-          <div class="flex justify-between items-center border-b pb-3">
-            <h2 class="text-lg font-bold text-slate-800">จัดการคำขอยืม-คืน & ตรวจสอบหลักฐานรูปภาพทั้งหมด</h2>
-            <button onclick="loadData()" class="text-sm bg-blue-50 text-blue-700 hover:bg-blue-100 px-3 py-1.5 rounded-lg font-medium">🔄 อัปเดตข้อมูลล่าสุด</button>
+        <div class="bg-white p-5 rounded-2xl shadow-sm border-2 border-indigo-100 space-y-4">
+          <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+            <h2 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="w-5 h-5 text-violet-600"></i> จัดการคำขอยืม-คืน & ตรวจสอบหลักฐานรูปภาพ
+            </h2>
+            <button onclick="loadData()" class="text-sm bg-violet-50 text-violet-700 hover:bg-violet-100 px-3.5 py-2 rounded-xl font-bold flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i> โหลดล่าสุด
+            </button>
           </div>
           <div id="admin-transactions-list" class="space-y-4"></div>
         </div>
@@ -234,37 +405,44 @@
   </div>
 
   <!-- MODAL: ยืนยันการยืม -->
-  <div id="cart-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center border-b pb-3">
-        <h3 class="text-lg font-bold text-slate-800">🛒 สรุปรายการขอยืมอุปกรณ์</h3>
-        <button onclick="closeCartModal()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
+  <div id="cart-modal" class="fixed inset-0 bg-indigo-950/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto border-4 border-indigo-100 shadow-2xl">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          </span>
+          สรุปรายการขอยืมอุปกรณ์
+        </h3>
+        <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center font-bold transition">&times;</button>
       </div>
-      <div id="cart-items-list" class="space-y-2 max-h-48 overflow-y-auto border-b pb-3"></div>
+      <div id="cart-items-list" class="space-y-2 max-h-48 overflow-y-auto border-b border-slate-100 pb-3"></div>
       <form id="borrow-form" onsubmit="submitBorrowRequest(event)" class="space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่ต้องการใช้</label>
-            <input type="date" id="borrow-use-date" required onchange="syncReturnDateForStudent()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+            <label class="block text-xs font-bold text-slate-700 mb-1">วันที่ต้องการใช้</label>
+            <input type="date" id="borrow-use-date" required onchange="syncReturnDateForStudent()" class="w-full px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-violet-500 outline-none text-sm font-medium">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">
-              วันที่กำหนดคืน <span id="return-date-hint" class="text-amber-600 font-normal"></span>
+            <label class="block text-xs font-bold text-slate-700 mb-1">
+              วันที่กำหนดคืน <span id="return-date-hint" class="text-fuchsia-600 font-semibold"></span>
             </label>
-            <input type="date" id="borrow-return-date" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+            <input type="date" id="borrow-return-date" required class="w-full px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-violet-500 outline-none text-sm font-medium">
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">คาบเรียน / ช่วงเวลาที่ใช้</label>
-          <input type="text" id="borrow-period" required placeholder="เช่น คาบ 2-3 (09.20 - 11.00 น.)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+          <label class="block text-xs font-bold text-slate-700 mb-1">คาบเรียน / ช่วงเวลาที่ใช้</label>
+          <input type="text" id="borrow-period" required placeholder="เช่น คาบ 2-3 (09.20 - 11.00 น.)" class="w-full px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-violet-500 outline-none text-sm">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">วัตถุประสงค์ / ชื่อการทดลอง (และชื่อครูผู้สอน กรณีนักเรียนยืม)</label>
-          <textarea id="borrow-note" rows="2" required placeholder="เช่น ทดลองเรื่องการไทเทรตกรด-เบส (ครูสมชาย)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
+          <label class="block text-xs font-bold text-slate-700 mb-1">วัตถุประสงค์ / ชื่อการทดลอง (และชื่อครูผู้สอน กรณีนักเรียนยืม)</label>
+          <textarea id="borrow-note" rows="2" required placeholder="เช่น ทดลองเรื่องการไทเทรตกรด-เบส (ครูสมชาย)" class="w-full px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-violet-500 outline-none text-sm"></textarea>
         </div>
         <div class="flex justify-end space-x-2 pt-2">
-          <button type="button" onclick="closeCartModal()" class="px-4 py-2 rounded-lg border text-sm text-slate-600">ยกเลิก</button>
-          <button type="submit" class="px-5 py-2 rounded-lg bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold">ส่งคำขอยืม</button>
+          <button type="button" onclick="closeCartModal()" class="px-4 py-2.5 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-600 hover:bg-slate-50">ยกเลิก</button>
+          <button type="submit" class="btn-pop px-6 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-sm font-bold flex items-center gap-1.5">
+            <i data-lucide="send" class="w-4 h-4"></i> ส่งคำขอยืม
+          </button>
         </div>
       </form>
     </div>
@@ -285,8 +463,43 @@
     let transactionsList = [];
     let activeUploadContext = null;
 
+    // ฟังก์ชันช่วยแปลงธีมสีและไอคอนตามหมวดหมู่วิทยาศาสตร์
+    function getCategoryTheme(category) {
+      switch (category) {
+        case 'ฟิสิกส์':
+          return {
+            gradient: 'from-blue-500 to-cyan-400',
+            badgeBg: 'bg-blue-100 text-blue-700',
+            icon: 'zap',
+            emoji: '⚡'
+          };
+        case 'เคมี':
+          return {
+            gradient: 'from-fuchsia-500 to-purple-600',
+            badgeBg: 'bg-fuchsia-100 text-fuchsia-700',
+            icon: 'flask-conical',
+            emoji: '🧪'
+          };
+        case 'ชีววิทยา':
+          return {
+            gradient: 'from-emerald-500 to-teal-400',
+            badgeBg: 'bg-emerald-100 text-emerald-700',
+            icon: 'microscope',
+            emoji: '🧬'
+          };
+        default:
+          return {
+            gradient: 'from-amber-400 to-orange-500',
+            badgeBg: 'bg-amber-100 text-amber-800',
+            icon: 'orbit',
+            emoji: '🪐'
+          };
+      }
+    }
+
     // ตรวจสอบ Session ทันทีที่เปิดหน้าเว็บ
     window.onload = function() {
+      lucide.createIcons();
       const savedUser = localStorage.getItem('sci_lab_user');
       if (savedUser) {
         currentUser = JSON.parse(savedUser);
@@ -300,6 +513,7 @@
       document.getElementById('auth-screen').classList.remove('hidden');
       document.getElementById('app-screen').classList.add('hidden');
       document.getElementById('app-screen').classList.remove('flex');
+      lucide.createIcons();
     }
 
     function showAppScreen() {
@@ -317,17 +531,21 @@
       const tabLogin = document.getElementById('tab-login');
       const tabReg = document.getElementById('tab-register');
 
+      const activeClass = "w-1/2 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-violet-600 to-indigo-600 shadow-md flex items-center justify-center gap-1.5 transition";
+      const inactiveClass = "w-1/2 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-white/70 flex items-center justify-center gap-1.5 transition";
+
       if (tab === 'login') {
         loginForm.classList.remove('hidden');
         regForm.classList.add('hidden');
-        tabLogin.className = "w-1/2 py-3.5 text-sm font-semibold text-blue-900 border-b-2 border-blue-900 bg-white transition";
-        tabReg.className = "w-1/2 py-3.5 text-sm font-semibold text-slate-500 hover:text-blue-900 transition";
+        tabLogin.className = activeClass;
+        tabReg.className = inactiveClass;
       } else {
         loginForm.classList.add('hidden');
         regForm.classList.remove('hidden');
-        tabReg.className = "w-1/2 py-3.5 text-sm font-semibold text-blue-900 border-b-2 border-blue-900 bg-white transition";
-        tabLogin.className = "w-1/2 py-3.5 text-sm font-semibold text-slate-500 hover:text-blue-900 transition";
+        tabReg.className = activeClass;
+        tabLogin.className = inactiveClass;
       }
+      lucide.createIcons();
     }
 
     function toggleRoleFields() {
@@ -399,8 +617,9 @@
         const result = await response.json();
 
         if (result.status === 'success') {
-          Swal.fire('ลงทะเบียนสำเร็จ!', 'คุณสามารถเข้าสู่ระบบได้ทันที', 'success').then(() => {
+          Swal.fire('ลงทะเบียนสำเร็จ! 🎉', 'คุณสามารถเข้าสู่ระบบได้ทันที', 'success').then(() => {
             document.getElementById('form-register').reset();
+            toggleRoleFields();
             switchAuthTab('login');
           });
         } else {
@@ -420,7 +639,7 @@
       const username = document.getElementById('login-username').value.trim();
       const password = document.getElementById('login-password').value;
 
-      Swal.fire({ title: 'กำลังตรวจสอบสิทธิ์...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      Swal.fire({ title: 'กำลังเปิดประตูห้องทดลอง...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
       try {
         const response = await fetch(GAS_WEB_APP_URL, {
@@ -452,18 +671,20 @@
 
     // ==================== 2. ระบบ RBAC & DASHBOARD ====================
     function initRBACInterface() {
-      document.getElementById('nav-user-info').innerText = `${currentUser.fullName} (${currentUser.classOrDept})`;
+      document.getElementById('nav-user-info').innerText = `${currentUser.fullName} • ${currentUser.classOrDept}`;
+      document.getElementById('welcome-banner-title').innerText = `สวัสดี ${currentUser.fullName}! พร้อมทดลองหรือยัง?`;
+      
       const badge = document.getElementById('nav-role-badge');
       const menuContainer = document.getElementById('rbac-menu-container');
       const returnDateInput = document.getElementById('borrow-return-date');
       const returnHint = document.getElementById('return-date-hint');
 
       if (currentUser.role === 'Student') {
-        badge.innerText = "👨‍🎓 นักเรียน";
-        badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-600 text-white";
+        badge.innerText = "🎒 นักเรียน";
+        badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-400 text-slate-900 shadow";
         menuContainer.innerHTML = `
-          <button onclick="switchView('catalog')" id="btn-view-catalog" class="menu-tab px-4 py-1.5 rounded-lg text-sm font-medium bg-white text-blue-900">🔬 คลังอุปกรณ์ & ยืมของ</button>
-          <button onclick="switchView('my-requests')" id="btn-view-my-requests" class="menu-tab px-4 py-1.5 rounded-lg text-sm font-medium text-blue-100 hover:bg-blue-800">📸 รายการยืม & ส่งรูปหลักฐาน</button>
+          <button onclick="switchView('catalog')" id="btn-view-catalog" class="menu-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigo-900 shadow flex items-center gap-1.5"><i data-lucide="flask-conical" class="w-4 h-4"></i> คลังอุปกรณ์ & ยืมของ</button>
+          <button onclick="switchView('my-requests')" id="btn-view-my-requests" class="menu-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white/90 hover:bg-white/15 flex items-center gap-1.5"><i data-lucide="camera" class="w-4 h-4"></i> รายการยืม & ส่งรูปหลักฐาน</button>
         `;
         returnDateInput.readOnly = true;
         returnDateInput.classList.add('bg-slate-100', 'cursor-not-allowed');
@@ -473,10 +694,10 @@
 
       } else if (currentUser.role === 'Teacher') {
         badge.innerText = "👩‍🏫 คุณครู";
-        badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white";
+        badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-400 text-slate-900 shadow";
         menuContainer.innerHTML = `
-          <button onclick="switchView('catalog')" id="btn-view-catalog" class="menu-tab px-4 py-1.5 rounded-lg text-sm font-medium bg-white text-blue-900">🔬 คลังอุปกรณ์ & ยืมของ</button>
-          <button onclick="switchView('my-requests')" id="btn-view-my-requests" class="menu-tab px-4 py-1.5 rounded-lg text-sm font-medium text-blue-100 hover:bg-blue-800">📜 ประวัติการยืมทั้งหมด & แนบรูป</button>
+          <button onclick="switchView('catalog')" id="btn-view-catalog" class="menu-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigo-900 shadow flex items-center gap-1.5"><i data-lucide="flask-conical" class="w-4 h-4"></i> คลังอุปกรณ์ & ยืมของ</button>
+          <button onclick="switchView('my-requests')" id="btn-view-my-requests" class="menu-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white/90 hover:bg-white/15 flex items-center gap-1.5"><i data-lucide="history" class="w-4 h-4"></i> ประวัติการยืมทั้งหมด & แนบรูป</button>
         `;
         returnDateInput.readOnly = false;
         returnDateInput.classList.remove('bg-slate-100', 'cursor-not-allowed');
@@ -485,15 +706,16 @@
         switchView('catalog');
 
       } else if (currentUser.role === 'Admin') {
-        badge.innerText = "🛡️ ครูผู้ดูแลอุปกรณ์";
-        badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500 text-slate-900";
+        badge.innerText = "🛡️ ผู้ดูแล Lab";
+        badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-slate-900 shadow";
         document.getElementById('btn-open-cart').classList.add('hidden');
         menuContainer.innerHTML = `
-          <button onclick="switchView('admin')" id="btn-view-admin" class="menu-tab px-4 py-1.5 rounded-lg text-sm font-medium bg-white text-blue-900">✅ อนุมัติ & ตรวจรับคืนอุปกรณ์</button>
-          <button onclick="switchView('catalog')" id="btn-view-catalog" class="menu-tab px-4 py-1.5 rounded-lg text-sm font-medium text-blue-100 hover:bg-blue-800">📦 ดูคลังอุปกรณ์ทั้งหมด</button>
+          <button onclick="switchView('admin')" id="btn-view-admin" class="menu-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigo-900 shadow flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4"></i> อนุมัติ & ตรวจรับคืนอุปกรณ์</button>
+          <button onclick="switchView('catalog')" id="btn-view-catalog" class="menu-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white/90 hover:bg-white/15 flex items-center gap-1.5"><i data-lucide="boxes" class="w-4 h-4"></i> ดูคลังอุปกรณ์ทั้งหมด</button>
         `;
         switchView('admin');
       }
+      lucide.createIcons();
     }
 
     function switchView(viewName) {
@@ -503,10 +725,11 @@
       document.getElementById(`view-${viewName}`).classList.remove('hidden');
 
       document.querySelectorAll('.menu-tab').forEach(btn => {
-        btn.className = "menu-tab px-4 py-1.5 rounded-lg text-sm font-medium text-blue-100 hover:bg-blue-800 transition";
+        btn.className = "menu-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white/90 hover:bg-white/15 flex items-center gap-1.5 transition";
       });
       const activeBtn = document.getElementById(`btn-view-${viewName}`);
-      if (activeBtn) activeBtn.className = "menu-tab px-4 py-1.5 rounded-lg text-sm font-medium bg-white text-blue-900 shadow transition";
+      if (activeBtn) activeBtn.className = "menu-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigo-900 shadow flex items-center gap-1.5 transition";
+      lucide.createIcons();
     }
 
     function syncReturnDateForStudent() {
@@ -516,7 +739,7 @@
     }
 
     async function loadData() {
-      Swal.fire({ title: 'กำลังโหลดข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      Swal.fire({ title: 'กำลังโหลดข้อมูลอุปกรณ์...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       try {
         const url = `${GAS_WEB_APP_URL}?action=getInitialData&userId=${encodeURIComponent(currentUser.userId)}&role=${encodeURIComponent(currentUser.role)}`;
         const response = await fetch(url);
@@ -539,28 +762,52 @@
     function renderEquipment(items) {
       const grid = document.getElementById('equipment-grid');
       if (items.length === 0) {
-        grid.innerHTML = '<p class="col-span-full text-center text-slate-400 py-8">ไม่พบรายการอุปกรณ์</p>';
+        grid.innerHTML = '<p class="col-span-full text-center text-slate-400 py-10 font-bold">ไม่พบรายการอุปกรณ์ที่ค้นหา</p>';
         return;
       }
 
-      grid.innerHTML = items.map(item => `
-        <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+      grid.innerHTML = items.map(item => {
+        const theme = getCategoryTheme(item.Category);
+        const hasStock = Number(item.Available_Stock) > 0;
+        return `
+        <div class="group bg-white rounded-3xl border-2 border-slate-100 hover:border-indigo-300 p-4 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-200">
           <div>
-            <div class="flex justify-between items-start mb-2">
-              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-800">${item.Category}</span>
-              <span class="text-xs text-slate-500">📍 ${item.Location || '-'}</span>
+            <!-- แถบสีด้านบนการ์ดพร้อมไอคอนเอกลักษณ์ -->
+            <div class="h-24 rounded-2xl bg-gradient-to-br ${theme.gradient} p-3 flex items-center justify-between text-white mb-3 relative overflow-hidden">
+              <div class="z-10">
+                <span class="text-[11px] font-extrabold bg-black/20 backdrop-blur-sm px-2.5 py-0.5 rounded-full">
+                  ${theme.emoji} ${item.Category}
+                </span>
+                <p class="text-xs text-white/90 mt-2 flex items-center gap-1 font-medium">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${item.Location || 'ห้องวิทย์'}
+                </p>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-white/25 backdrop-blur-md flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                <i data-lucide="${theme.icon}" class="w-7 h-7 text-white"></i>
+              </div>
             </div>
-            <h3 class="font-bold text-slate-800 text-base mb-1">${item.Item_Name}</h3>
-            <p class="text-sm text-slate-600">คงเหลือ: <span class="font-bold ${item.Available_Stock > 0 ? 'text-emerald-600' : 'text-rose-600'}">${item.Available_Stock}</span> ${item.Unit}</p>
+
+            <h3 class="font-extrabold text-slate-800 text-base leading-snug mb-2">${item.Item_Name}</h3>
+            
+            <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+              <span class="text-xs font-semibold text-slate-500">คงเหลือพร้อมยืม</span>
+              <span class="text-sm font-black ${hasStock ? 'text-emerald-600' : 'text-rose-500'}">
+                ${item.Available_Stock} ${item.Unit}
+              </span>
+            </div>
           </div>
+
           ${currentUser.role !== 'Admin' ? `
-            <button onclick="addToCart('${item.Item_ID}')" ${item.Available_Stock <= 0 ? 'disabled' : ''}
-              class="mt-4 w-full py-2 rounded-lg text-sm font-semibold transition ${item.Available_Stock > 0 ? 'bg-blue-900 hover:bg-blue-800 text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
-              ${item.Available_Stock > 0 ? '+ เพิ่มลงตะกร้ายืม' : 'อุปกรณ์หมด'}
+            <button onclick="addToCart('${item.Item_ID}')" ${!hasStock ? 'disabled' : ''}
+              class="mt-4 w-full py-2.5 rounded-xl text-sm font-extrabold flex items-center justify-center gap-1.5 transition
+              ${hasStock ? 'btn-pop bg-gradient-to-r from-indigo-600 to-violet-600 text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+              <i data-lucide="${hasStock ? 'plus-circle' : 'x-circle'}" class="w-4 h-4"></i>
+              ${hasStock ? 'หยิบใส่ตะกร้า' : 'อุปกรณ์หมดชั่วคราว'}
             </button>
           ` : ''}
         </div>
-      `).join('');
+      `}).join('');
+      lucide.createIcons();
     }
 
     function filterEquipment() {
@@ -579,32 +826,40 @@
       const existing = cart.find(c => String(c.Item_ID) === String(itemId));
       if (existing) {
         if (existing.qty < Number(item.Available_Stock)) existing.qty++;
-        else return Swal.fire('แจ้งเตือน', 'จำนวนเกินสต็อกที่มีอยู่', 'warning');
+        else return Swal.fire('เต็มจำนวนแล้ว!', 'คุณเลือกครบตามจำนวนที่มีในคลังแล้ว', 'warning');
       } else {
         cart.push({ ...item, qty: 1 });
       }
       document.getElementById('cart-count').innerText = cart.reduce((sum, i) => sum + i.qty, 0);
-      Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: `เพิ่ม ${item.Item_Name} แล้ว`, showConfirmButton: false, timer: 1000 });
+      
+      // ทำอนิเมชันดุ๊กดิ๊กที่ปุ่มตะกร้า
+      const cartBtn = document.getElementById('btn-open-cart');
+      cartBtn.classList.remove('mascot-wiggle');
+      void cartBtn.offsetWidth;
+      cartBtn.classList.add('mascot-wiggle');
+
+      Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: `หยิบ ${item.Item_Name} ใส่ตะกร้าแล้ว!`, showConfirmButton: false, timer: 1100 });
     }
 
     function openCartModal() {
-      if (cart.length === 0) return Swal.fire('ตะกร้าว่างเปล่า', 'กรุณาเลือกอุปกรณ์ที่ต้องการยืมก่อน', 'info');
+      if (cart.length === 0) return Swal.fire('ตะกร้ายังว่างอยู่เลย', 'เลือกอุปกรณ์วิทยาศาสตร์ที่ต้องการใช้ก่อนนะ!', 'info');
       const list = document.getElementById('cart-items-list');
       list.innerHTML = cart.map((item, idx) => `
-        <div class="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg">
+        <div class="flex justify-between items-center bg-indigo-50/70 border border-indigo-100 p-3 rounded-2xl">
           <div>
-            <p class="text-sm font-semibold text-slate-800">${item.Item_Name}</p>
-            <p class="text-xs text-slate-500">สูงสุด ${item.Available_Stock} ${item.Unit}</p>
+            <p class="text-sm font-extrabold text-slate-800">${item.Item_Name}</p>
+            <p class="text-xs text-indigo-600 font-semibold">มีในคลังสูงสุด ${item.Available_Stock} ${item.Unit}</p>
           </div>
           <div class="flex items-center space-x-2">
-            <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 bg-white border rounded font-bold">-</button>
-            <span class="text-sm font-bold w-6 text-center">${item.qty}</span>
-            <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 bg-white border rounded font-bold">+</button>
+            <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-8 h-8 bg-white border-2 border-indigo-200 hover:bg-rose-50 hover:border-rose-300 rounded-xl font-black text-slate-700">-</button>
+            <span class="text-sm font-black w-6 text-center text-indigo-900">${item.qty}</span>
+            <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-8 h-8 bg-white border-2 border-indigo-200 hover:bg-emerald-50 hover:border-emerald-300 rounded-xl font-black text-slate-700">+</button>
           </div>
         </div>
       `).join('');
       document.getElementById('cart-modal').classList.remove('hidden');
       document.getElementById('cart-modal').classList.add('flex');
+      lucide.createIcons();
     }
 
     function closeCartModal() {
@@ -633,7 +888,7 @@
         return Swal.fire('วันที่ไม่ถูกต้อง', 'วันที่กำหนดคืนต้องไม่ก่อนวันที่ต้องการใช้', 'warning');
       }
 
-      Swal.fire({ title: 'กำลังส่งคำขอยืมไปยังระบบ...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      Swal.fire({ title: 'กำลังส่งใบเบิกอุปกรณ์...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
       const payload = {
         action: 'createBorrow',
@@ -662,7 +917,7 @@
           document.getElementById('cart-count').innerText = "0";
           document.getElementById('borrow-form').reset();
           closeCartModal();
-          await Swal.fire('ส่งคำขอสำเร็จ!', `รหัสการยืมของคุณคือ ${result.txId}`, 'success');
+          await Swal.fire('ส่งคำขอยืมสำเร็จ! 🚀', `รหัสรายการของคุณคือ ${result.txId}`, 'success');
           await loadData();
           switchView('my-requests');
         } else {
@@ -679,44 +934,52 @@
         currentUser.role === 'Teacher' ? true : tx.Status !== 'คืนแล้ว'
       );
 
-      myContainer.innerHTML = userTxs.length === 0 ? '<p class="text-center text-slate-400 py-8">ยังไม่มีรายการยืมอุปกรณ์</p>' : userTxs.map(tx => `
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
-          <div class="flex flex-wrap justify-between items-start gap-2 border-b pb-3">
+      myContainer.innerHTML = userTxs.length === 0 ? '<div class="bg-white rounded-3xl p-10 text-center border-2 border-dashed border-indigo-200"><p class="text-slate-400 font-bold">ยังไม่มีรายการยืมอุปกรณ์ในตอนนี้</p></div>' : userTxs.map(tx => `
+        <div class="bg-white p-5 rounded-3xl border-2 border-slate-100 shadow-sm space-y-4">
+          <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-100 pb-3">
             <div>
-              <span class="text-xs font-bold text-blue-900 bg-blue-50 px-2.5 py-1 rounded">${tx.Tx_ID}</span>
-              <span class="text-xs text-slate-500 ml-2">ใช้: ${formatDateDisplay(tx.Use_Date)} | คืน: ${formatDateDisplay(tx.Return_Date)} (${tx.Period})</span>
-              <p class="font-semibold text-slate-800 mt-1.5">${tx.Items_Summary}</p>
+              <span class="text-xs font-black text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">${tx.Tx_ID}</span>
+              <span class="text-xs text-slate-500 font-medium ml-2">📅 ใช้: ${formatDateDisplay(tx.Use_Date)} • คืน: ${formatDateDisplay(tx.Return_Date)} (${tx.Period})</span>
+              <p class="font-extrabold text-slate-800 text-base mt-2">${tx.Items_Summary}</p>
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold ${getStatusBadgeClass(tx.Status)}">${tx.Status}</span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold shadow-sm ${getStatusBadgeClass(tx.Status)}">${tx.Status}</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <div class="border rounded-lg p-3 bg-slate-50">
-              <p class="text-xs font-bold text-slate-700 mb-2">1️⃣ รูปถ่ายอุปกรณ์ "ก่อนใช้งาน" (ตอนรับของ)</p>
+            <!-- กล่องอัปโหลดรูปก่อนใช้ -->
+            <div class="border-2 border-cyan-100 rounded-2xl p-3.5 bg-cyan-50/40">
+              <p class="text-xs font-extrabold text-cyan-900 mb-2 flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-cyan-500 text-white flex items-center justify-center text-[11px]">1</span>
+                รูปถ่ายอุปกรณ์ "ก่อนใช้งาน" (ตอนรับของ)
+              </p>
               ${tx.Before_Img_URL ? `
-                <a href="${tx.Before_Img_URL}" target="_blank"><img src="${tx.Before_Img_URL}" class="w-full h-36 object-cover rounded-lg border"></a>
-                <p class="text-xs text-emerald-600 font-medium mt-1">✅ บันทึกรูปก่อนใช้เรียบร้อย</p>
+                <a href="${tx.Before_Img_URL}" target="_blank"><img src="${tx.Before_Img_URL}" class="w-full h-40 object-cover rounded-xl border-2 border-white shadow"></a>
+                <p class="text-xs text-emerald-600 font-bold mt-2 flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4"></i> บันทึกรูปก่อนใช้เรียบร้อย</p>
               ` : `
                 <button onclick="triggerPhotoUpload('${tx.Tx_ID}', 'BEFORE')" ${tx.Status !== 'อนุมัติแล้ว-รอรับของ' ? 'disabled' : ''}
-                  class="w-full py-6 border-2 border-dashed rounded-lg text-xs font-medium flex flex-col items-center justify-center transition
-                  ${tx.Status === 'อนุมัติแล้ว-รอรับของ' ? 'border-blue-400 text-blue-700 hover:bg-blue-50 cursor-pointer' : 'border-slate-200 text-slate-400 cursor-not-allowed'}">
-                  <span class="text-xl mb-1">📷</span>
-                  <span>${tx.Status === 'อนุมัติแล้ว-รอรับของ' ? 'กดถ่ายรูป / แนบรูปก่อนใช้งาน' : 'รออนุมัติคำขอก่อนจึงจะแนบรูปได้'}</span>
+                  class="w-full py-7 border-2 border-dashed rounded-xl text-xs font-bold flex flex-col items-center justify-center transition
+                  ${tx.Status === 'อนุมัติแล้ว-รอรับของ' ? 'border-cyan-400 bg-white text-cyan-700 hover:bg-cyan-50 cursor-pointer shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed'}">
+                  <i data-lucide="camera" class="w-7 h-7 mb-1.5"></i>
+                  <span>${tx.Status === 'อนุมัติแล้ว-รอรับของ' ? 'แตะเพื่อถ่ายรูป / แนบรูปก่อนใช้งาน' : 'รออนุมัติคำขอก่อนจึงจะแนบรูปได้'}</span>
                 </button>
               `}
             </div>
 
-            <div class="border rounded-lg p-3 bg-slate-50">
-              <p class="text-xs font-bold text-slate-700 mb-2">2️⃣ รูปถ่ายอุปกรณ์ "หลังใช้งาน" (ก่อนส่งคืน)</p>
+            <!-- กล่องอัปโหลดรูปหลังใช้ -->
+            <div class="border-2 border-fuchsia-100 rounded-2xl p-3.5 bg-fuchsia-50/40">
+              <p class="text-xs font-extrabold text-fuchsia-900 mb-2 flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-fuchsia-500 text-white flex items-center justify-center text-[11px]">2</span>
+                รูปถ่ายอุปกรณ์ "หลังใช้งาน" (ก่อนส่งคืน)
+              </p>
               ${tx.After_Img_URL ? `
-                <a href="${tx.After_Img_URL}" target="_blank"><img src="${tx.After_Img_URL}" class="w-full h-36 object-cover rounded-lg border"></a>
-                <p class="text-xs text-emerald-600 font-medium mt-1">✅ บันทึกรูปหลังใช้เรียบร้อย</p>
+                <a href="${tx.After_Img_URL}" target="_blank"><img src="${tx.After_Img_URL}" class="w-full h-40 object-cover rounded-xl border-2 border-white shadow"></a>
+                <p class="text-xs text-emerald-600 font-bold mt-2 flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4"></i> บันทึกรูปหลังใช้เรียบร้อย</p>
               ` : `
                 <button onclick="triggerPhotoUpload('${tx.Tx_ID}', 'AFTER')" ${tx.Status !== 'กำลังใช้งาน' ? 'disabled' : ''}
-                  class="w-full py-6 border-2 border-dashed rounded-lg text-xs font-medium flex flex-col items-center justify-center transition
-                  ${tx.Status === 'กำลังใช้งาน' ? 'border-emerald-400 text-emerald-700 hover:bg-emerald-50 cursor-pointer' : 'border-slate-200 text-slate-400 cursor-not-allowed'}">
-                  <span class="text-xl mb-1">📸</span>
-                  <span>${tx.Status === 'กำลังใช้งาน' ? 'กดถ่ายรูป / แนบรูปหลังใช้เพื่อส่งคืน' : 'ต้องอัปโหลดรูปก่อนใช้ก่อน'}</span>
+                  class="w-full py-7 border-2 border-dashed rounded-xl text-xs font-bold flex flex-col items-center justify-center transition
+                  ${tx.Status === 'กำลังใช้งาน' ? 'border-fuchsia-400 bg-white text-fuchsia-700 hover:bg-fuchsia-50 cursor-pointer shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed'}">
+                  <i data-lucide="image-plus" class="w-7 h-7 mb-1.5"></i>
+                  <span>${tx.Status === 'กำลังใช้งาน' ? 'แตะเพื่อถ่ายรูป / แนบรูปหลังใช้เพื่อคืนของ' : 'ต้องอัปโหลดรูปก่อนใช้ก่อน'}</span>
                 </button>
               `}
             </div>
@@ -725,6 +988,7 @@
       `).join('');
 
       if (currentUser.role === 'Admin') renderAdminPanel();
+      lucide.createIcons();
     }
 
     function renderAdminPanel() {
@@ -734,50 +998,57 @@
 
       const adminContainer = document.getElementById('admin-transactions-list');
       if (transactionsList.length === 0) {
-        adminContainer.innerHTML = '<p class="text-center text-slate-400 py-8">ยังไม่มีรายการในระบบ</p>';
+        adminContainer.innerHTML = '<p class="text-center text-slate-400 py-8 font-bold">ยังไม่มีรายการในระบบ</p>';
         return;
       }
 
       adminContainer.innerHTML = transactionsList.map(tx => `
-        <div class="border border-slate-200 rounded-xl p-4 space-y-3 bg-slate-50/50">
+        <div class="border-2 border-slate-100 rounded-2xl p-4 space-y-3 bg-slate-50/70">
           <div class="flex flex-wrap justify-between items-start gap-2">
             <div>
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-blue-900">${tx.Tx_ID}</span>
-                <span class="text-xs px-2 py-0.5 rounded bg-slate-200 text-slate-700">${tx.Role}</span>
-                <span class="text-sm font-semibold text-slate-800">${tx.Borrower_Name} (${tx.Class_Or_Dept})</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-black text-indigo-800 bg-indigo-100 px-2.5 py-0.5 rounded-lg text-xs">${tx.Tx_ID}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-slate-200 text-slate-700">${tx.Role}</span>
+                <span class="text-sm font-extrabold text-slate-800">${tx.Borrower_Name} (${tx.Class_Or_Dept})</span>
               </div>
-              <p class="text-sm text-slate-700 mt-1">📦 <b>รายการ:</b> ${tx.Items_Summary}</p>
-              <p class="text-xs text-slate-500">📅 ยืม: ${formatDateDisplay(tx.Use_Date)} | กำหนดคืน: ${formatDateDisplay(tx.Return_Date)} (${tx.Period})</p>
-              ${tx.Staff_Note ? `<p class="text-xs text-slate-600 mt-0.5">📝 หมายเหตุ: ${tx.Staff_Note}</p>` : ''}
+              <p class="text-sm text-slate-700 mt-1.5 font-semibold">📦 รายการ: ${tx.Items_Summary}</p>
+              <p class="text-xs text-slate-500 mt-0.5">📅 ยืม: ${formatDateDisplay(tx.Use_Date)} | คืน: ${formatDateDisplay(tx.Return_Date)} (${tx.Period})</p>
+              ${tx.Staff_Note ? `<p class="text-xs text-indigo-600 font-medium mt-0.5">📝 หมายเหตุ: ${tx.Staff_Note}</p>` : ''}
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold ${getStatusBadgeClass(tx.Status)}">${tx.Status}</span>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${getStatusBadgeClass(tx.Status)}">${tx.Status}</span>
           </div>
 
           ${(tx.Before_Img_URL || tx.After_Img_URL) ? `
-            <div class="grid grid-cols-2 gap-3 bg-white p-3 rounded-lg border">
+            <div class="grid grid-cols-2 gap-3 bg-white p-3 rounded-xl border border-slate-200">
               <div>
-                <p class="text-xs font-semibold text-slate-500 mb-1">รูปก่อนใช้งาน:</p>
-                ${tx.Before_Img_URL ? `<a href="${tx.Before_Img_URL}" target="_blank"><img src="${tx.Before_Img_URL}" class="h-32 w-full object-cover rounded border"></a>` : '<span class="text-xs text-slate-400">- ยังไม่มีรูป -</span>'}
+                <p class="text-xs font-bold text-cyan-700 mb-1">📷 รูปก่อนใช้งาน:</p>
+                ${tx.Before_Img_URL ? `<a href="${tx.Before_Img_URL}" target="_blank"><img src="${tx.Before_Img_URL}" class="h-36 w-full object-cover rounded-lg border"></a>` : '<span class="text-xs text-slate-400">- ยังไม่มีรูป -</span>'}
               </div>
               <div>
-                <p class="text-xs font-semibold text-slate-500 mb-1">รูปหลังใช้งาน:</p>
-                ${tx.After_Img_URL ? `<a href="${tx.After_Img_URL}" target="_blank"><img src="${tx.After_Img_URL}" class="h-32 w-full object-cover rounded border"></a>` : '<span class="text-xs text-slate-400">- ยังไม่มีรูป -</span>'}
+                <p class="text-xs font-bold text-fuchsia-700 mb-1">📸 รูปหลังใช้งาน:</p>
+                ${tx.After_Img_URL ? `<a href="${tx.After_Img_URL}" target="_blank"><img src="${tx.After_Img_URL}" class="h-36 w-full object-cover rounded-lg border"></a>` : '<span class="text-xs text-slate-400">- ยังไม่มีรูป -</span>'}
               </div>
             </div>
           ` : ''}
 
           <div class="flex justify-end gap-2 pt-2">
             ${tx.Status === 'รออนุมัติ' ? `
-              <button onclick="adminUpdateStatus('${tx.Tx_ID}', 'ไม่อนุมัติ')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-semibold">❌ ปฏิเสธ</button>
-              <button onclick="adminUpdateStatus('${tx.Tx_ID}', 'อนุมัติแล้ว-รอรับของ')" class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-semibold">✅ อนุมัติการยืม (ตัดสต็อก)</button>
+              <button onclick="adminUpdateStatus('${tx.Tx_ID}', 'ไม่อนุมัติ')" class="px-3.5 py-2 rounded-xl bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-extrabold flex items-center gap-1">
+                <i data-lucide="x" class="w-4 h-4"></i> ปฏิเสธ
+              </button>
+              <button onclick="adminUpdateStatus('${tx.Tx_ID}', 'อนุมัติแล้ว-รอรับของ')" class="btn-pop px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-extrabold flex items-center gap-1">
+                <i data-lucide="check" class="w-4 h-4"></i> อนุมัติการยืม (ตัดสต็อก)
+              </button>
             ` : ''}
             ${tx.Status === 'รอตรวจรับคืน' ? `
-              <button onclick="adminUpdateStatus('${tx.Tx_ID}', 'คืนแล้ว')" class="px-4 py-1.5 rounded-lg bg-blue-900 text-white hover:bg-blue-800 text-xs font-semibold">🛡️ ยืนยันรับคืนเข้าสต็อก</button>
+              <button onclick="adminUpdateStatus('${tx.Tx_ID}', 'คืนแล้ว')" class="btn-pop px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-extrabold flex items-center gap-1">
+                <i data-lucide="shield-check" class="w-4 h-4"></i> ยืนยันรับคืนเข้าสต็อก
+              </button>
             ` : ''}
           </div>
         </div>
       `).join('');
+      lucide.createIcons();
     }
 
     async function adminUpdateStatus(txId, newStatus) {
@@ -799,7 +1070,7 @@
         const result = await response.json();
 
         if (result.status === 'success') {
-          await Swal.fire('อัปเดตสำเร็จ!', `เปลี่ยนสถานะเป็น "${newStatus}" เรียบร้อยแล้ว`, 'success');
+          await Swal.fire('อัปเดตสำเร็จ! ✨', `เปลี่ยนสถานะเป็น "${newStatus}" เรียบร้อยแล้ว`, 'success');
           await loadData();
         } else {
           Swal.fire('เกิดข้อผิดพลาด', result.message, 'error');
@@ -848,7 +1119,7 @@
             const result = await response.json();
 
             if (result.status === 'success') {
-              await Swal.fire('อัปโหลดสำเร็จ!', 'บันทึกรูปภาพหลักฐานลง Google Drive เรียบร้อยแล้ว', 'success');
+              await Swal.fire('อัปโหลดสำเร็จ! 📸', 'บันทึกรูปภาพหลักฐานลง Google Drive เรียบร้อยแล้ว', 'success');
               await loadData();
             } else {
               Swal.fire('อัปโหลดไม่สำเร็จ', result.message, 'error');
@@ -871,12 +1142,12 @@
 
     function getStatusBadgeClass(status) {
       switch(status) {
-        case 'รออนุมัติ': return 'bg-amber-100 text-amber-800';
-        case 'อนุมัติแล้ว-รอรับของ': return 'bg-cyan-100 text-cyan-800';
-        case 'กำลังใช้งาน': return 'bg-blue-100 text-blue-800';
-        case 'รอตรวจรับคืน': return 'bg-purple-100 text-purple-800';
-        case 'คืนแล้ว': return 'bg-emerald-100 text-emerald-800';
-        default: return 'bg-rose-100 text-rose-800';
+        case 'รออนุมัติ': return 'bg-amber-100 text-amber-800 border border-amber-300';
+        case 'อนุมัติแล้ว-รอรับของ': return 'bg-cyan-100 text-cyan-800 border border-cyan-300';
+        case 'กำลังใช้งาน': return 'bg-blue-100 text-blue-800 border border-blue-300';
+        case 'รอตรวจรับคืน': return 'bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-300';
+        case 'คืนแล้ว': return 'bg-emerald-100 text-emerald-800 border border-emerald-300';
+        default: return 'bg-rose-100 text-rose-800 border border-rose-300';
       }
     }
   </script>
