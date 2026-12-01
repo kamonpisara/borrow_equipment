@@ -33,9 +33,7 @@
 
     <!-- Dynamic RBAC Navigation Tabs -->
     <div class="bg-blue-950/50 border-t border-blue-800">
-      <div class="max-w-7xl mx-auto px-4 flex space-x-2 overflow-x-auto py-2" id="rbac-menu-container">
-        <!-- ปุ่มเมนูจะถูกสร้างอัตโนมัติตามสิทธิ์ (Student / Teacher / Admin) -->
-      </div>
+      <div class="max-w-7xl mx-auto px-4 flex space-x-2 overflow-x-auto py-2" id="rbac-menu-container"></div>
     </div>
   </nav>
 
@@ -57,16 +55,19 @@
             <option value="วิทยาศาสตร์ทั่วไป">วิทยาศาสตร์ทั่วไป</option>
           </select>
         </div>
-        <button onclick="openCartModal()" class="w-full md:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-lg shadow flex items-center justify-center space-x-2 transition">
-          <span>🛒 ตะกร้ายืมอุปกรณ์</span>
-          <span id="cart-count" class="bg-white text-emerald-700 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
-        </button>
+        <div class="flex gap-2 w-full md:w-auto">
+          <button onclick="loadData()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+            🔄 รีเฟรชสต็อก
+          </button>
+          <button id="btn-open-cart" onclick="openCartModal()" class="flex-grow md:flex-grow-0 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-lg shadow flex items-center justify-center space-x-2 transition">
+            <span>🛒 ตะกร้ายืมอุปกรณ์</span>
+            <span id="cart-count" class="bg-white text-emerald-700 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
       </div>
 
       <!-- รายการอุปกรณ์ (Grid) -->
-      <div id="equipment-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Cards จะถูก Render ด้วย JS -->
-      </div>
+      <div id="equipment-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </section>
 
     <!-- ==================== VIEW 2: รายการยืม-คืน & อัปโหลดรูปภาพ (Student & Teacher) ==================== -->
@@ -74,14 +75,12 @@
       <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex justify-between items-center">
         <div>
           <h2 id="my-requests-title" class="text-lg font-bold text-slate-800">รายการยืมอุปกรณ์ของฉัน</h2>
-          <p id="my-requests-subtitle" class="text-xs text-slate-500">อัปโหลดรูปภาพก่อนใช้เมื่อรับของ และรูปหลังใช้เมื่อส่งคืนทุกครั้ง</p>
+          <p class="text-xs text-slate-500">อัปโหลดรูปภาพก่อนใช้เมื่อรับของ และรูปหลังใช้เมื่อส่งคืนทุกครั้ง</p>
         </div>
-        <button onclick="loadTransactions()" class="text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg">🔄 รีเฟรช</button>
+        <button onclick="loadData()" class="text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg">🔄 รีเฟรชข้อมูล</button>
       </div>
 
-      <div id="my-transactions-list" class="space-y-4">
-        <!-- รายการบิลของผู้ใช้ -->
-      </div>
+      <div id="my-transactions-list" class="space-y-4"></div>
     </section>
 
     <!-- ==================== VIEW 3: แผงควบคุมครูผู้ดูแลอุปกรณ์ (Admin Only) ==================== -->
@@ -104,17 +103,15 @@
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4">
         <div class="flex justify-between items-center border-b pb-3">
           <h2 class="text-lg font-bold text-slate-800">จัดการคำขอยืม-คืน & ตรวจสอบหลักฐานรูปภาพทั้งหมด</h2>
-          <button onclick="loadTransactions()" class="text-sm bg-blue-50 text-blue-700 hover:bg-blue-100 px-3 py-1.5 rounded-lg font-medium">🔄 อัปเดตข้อมูล</button>
+          <button onclick="loadData()" class="text-sm bg-blue-50 text-blue-700 hover:bg-blue-100 px-3 py-1.5 rounded-lg font-medium">🔄 อัปเดตข้อมูลล่าสุด</button>
         </div>
-        <div id="admin-transactions-list" class="space-y-4">
-          <!-- รายการบิลทั้งหมดสำหรับ Admin -->
-        </div>
+        <div id="admin-transactions-list" class="space-y-4"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== MODAL: ยืนยันการยืม (แยกฟิลด์ Student vs Teacher) ==================== -->
+  <!-- ==================== MODAL: ยืนยันการยืม ==================== -->
   <div id="cart-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-3">
@@ -122,20 +119,15 @@
         <button onclick="closeCartModal()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
       </div>
 
-      <div id="cart-items-list" class="space-y-2 max-h-48 overflow-y-auto border-b pb-3">
-        <!-- รายการในตะกร้า -->
-      </div>
+      <div id="cart-items-list" class="space-y-2 max-h-48 overflow-y-auto border-b pb-3"></div>
 
       <form id="borrow-form" onsubmit="submitBorrowRequest(event)" class="space-y-3">
-        <!-- ฟิลด์วันที่ยืม -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่ต้องการใช้</label>
             <input type="date" id="borrow-use-date" required onchange="syncReturnDateForStudent()"
               class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
           </div>
-          
-          <!-- ฟิลด์วันที่คืน (สำหรับคุณครูเลือกได้อิสระ / นักเรียนบังคับคืนภายในวันเดียว) -->
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">
               วันที่กำหนดคืน <span id="return-date-hint" class="text-amber-600 font-normal"></span>
@@ -169,27 +161,28 @@
   <input type="file" id="evidence-file-input" accept="image/*" capture="environment" class="hidden" onchange="handleImageSelected(event)">
 
   <script>
-    const GAS_WEB_APP_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+    // ใส่ URL ของ Google Apps Script Web App ที่ Deploy แล้วที่นี่
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwRaLrbuOhU8TABQfAZigJZne33D9ifywSK3wQT-lbnDXROZJJaXEu66_reoU2rdoURxw/exec";
+    
     let currentUser = null;
     let equipmentList = [];
     let cart = [];
     let transactionsList = [];
-    let activeUploadContext = null; // เก็บข้อมูล { txId, type: 'BEFORE' | 'AFTER' }
+    let activeUploadContext = null;
 
     // 1. ตรวจสอบสิทธิ์เมื่อเปิดหน้าเว็บ (RBAC Guard)
     window.onload = function() {
       const userData = localStorage.getItem('sci_lab_user');
       if (!userData) {
-        // หากยังไม่ได้ล็อกอิน ให้เด้งกลับไปหน้า index.html
         window.location.href = 'index.html';
         return;
       }
       currentUser = JSON.parse(userData);
       initRBACInterface();
-      loadMockOrRealData();
+      loadData();
     };
 
-    // 2. สร้างเมนูและตั้งค่า UI ตามสิทธิ์ (Student / Teacher / Admin)
+    // 2. ตั้งค่าเมนูและ UI ตาม Role
     function initRBACInterface() {
       document.getElementById('nav-user-info').innerText = `${currentUser.fullName} (${currentUser.classOrDept})`;
       const badge = document.getElementById('nav-role-badge');
@@ -200,12 +193,10 @@
       if (currentUser.role === 'Student') {
         badge.innerText = "👨‍🎓 นักเรียน";
         badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-600 text-white";
-        
         menuContainer.innerHTML = `
           <button onclick="switchView('catalog')" id="btn-view-catalog" class="menu-tab px-4 py-1.5 rounded-lg text-sm font-medium bg-white text-blue-900">🔬 คลังอุปกรณ์ & ยืมของ</button>
           <button onclick="switchView('my-requests')" id="btn-view-my-requests" class="menu-tab px-4 py-1.5 rounded-lg text-sm font-medium text-blue-100 hover:bg-blue-800">📸 รายการยืม & ส่งรูปหลักฐาน</button>
         `;
-        // นักเรียน: ล็อกวันคืนให้ตรงกับวันยืม (ยืมภายในวันเดียว)
         returnDateInput.readOnly = true;
         returnDateInput.classList.add('bg-slate-100', 'cursor-not-allowed');
         returnHint.innerText = "(คืนภายในวันที่ยืม)";
@@ -215,12 +206,10 @@
       } else if (currentUser.role === 'Teacher') {
         badge.innerText = "👩‍🏫 คุณครู";
         badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white";
-        
         menuContainer.innerHTML = `
           <button onclick="switchView('catalog')" id="btn-view-catalog" class="menu-tab px-4 py-1.5 rounded-lg text-sm font-medium bg-white text-blue-900">🔬 คลังอุปกรณ์ & ยืมของ</button>
           <button onclick="switchView('my-requests')" id="btn-view-my-requests" class="menu-tab px-4 py-1.5 rounded-lg text-sm font-medium text-blue-100 hover:bg-blue-800">📜 ประวัติการยืมทั้งหมด & แนบรูป</button>
         `;
-        // คุณครู: เลือกวันคืนล่วงหน้าได้อิสระ
         returnDateInput.readOnly = false;
         returnHint.innerText = "(เลือกวันคืนล่วงหน้าได้)";
         document.getElementById('my-requests-title').innerText = "ประวัติการยืมอุปกรณ์ทั้งหมดของฉัน";
@@ -229,7 +218,7 @@
       } else if (currentUser.role === 'Admin') {
         badge.innerText = "🛡️ ครูผู้ดูแลอุปกรณ์";
         badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500 text-slate-900";
-        
+        document.getElementById('btn-open-cart').classList.add('hidden');
         menuContainer.innerHTML = `
           <button onclick="switchView('admin')" id="btn-view-admin" class="menu-tab px-4 py-1.5 rounded-lg text-sm font-medium bg-white text-blue-900">✅ อนุมัติ & ตรวจรับคืนอุปกรณ์</button>
           <button onclick="switchView('catalog')" id="btn-view-catalog" class="menu-tab px-4 py-1.5 rounded-lg text-sm font-medium text-blue-100 hover:bg-blue-800">📦 ดูคลังอุปกรณ์ทั้งหมด</button>
@@ -257,62 +246,51 @@
       }
     }
 
-    // 3. โหลดข้อมูล (มีข้อมูลจำลองให้ทดสอบได้ทันทีหากยังไม่ใส่ URL Apps Script)
-    async function loadMockOrRealData() {
+    // 3. ดึงข้อมูลจริงจาก Google Apps Script API (GET)
+    async function loadData() {
       if (GAS_WEB_APP_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
-        // ข้อมูลจำลองสำหรับทดสอบ UI
-        equipmentList = [
-          { Item_ID: "EQ001", Item_Name: "บีกเกอร์ (Beaker) 250 ml", Category: "เคมี", Available_Stock: 24, Unit: "ใบ", Location: "ตู้ A ชั้น 1" },
-          { Item_ID: "EQ002", Item_Name: "กล้องจุลทรรศน์แบบใช้แสง", Category: "ชีววิทยา", Available_Stock: 12, Unit: "กล้อง", Location: "ตู้ B ชั้น 2" },
-          { Item_ID: "EQ003", Item_Name: "มัลติมิเตอร์แบบดิจิทัล", Category: "ฟิสิกส์", Available_Stock: 18, Unit: "เครื่อง", Location: "ตู้ C ชั้น 1" },
-          { Item_ID: "EQ004", Item_Name: "ตะเกียงแอลกอฮอล์พร้อมที่กั้นลม", Category: "วิทยาศาสตร์ทั่วไป", Available_Stock: 20, Unit: "ชุด", Location: "ตู้ A ชั้น 3" }
-        ];
-        transactionsList = [
-          {
-            Tx_ID: "TX-2026001",
-            User_ID: currentUser.userId || "U001",
-            Borrower_Name: currentUser.fullName,
-            Role: currentUser.role,
-            Class_Or_Dept: currentUser.classOrDept,
-            Use_Date: "2026-12-02",
-            Return_Date: "2026-12-02",
-            Period: "คาบ 2-3",
-            Items_Summary: "บีกเกอร์ 250 ml (6 ใบ), ตะเกียงแอลกอฮอล์ (3 ชุด)",
-            Status: "อนุมัติแล้ว-รอรับของ", // สถานะ: รออนุมัติ -> อนุมัติแล้ว-รอรับของ -> กำลังใช้งาน -> รอตรวจรับคืน -> คืนแล้ว
-            Before_Img_URL: "",
-            After_Img_URL: ""
-          }
-        ];
-        renderEquipment(equipmentList);
-        renderTransactions();
-        return;
+        return Swal.fire('ยังไม่ได้ใส่ URL API', 'กรุณานำ URL ของ Google Apps Script Web App มาใส่ในตัวแปร GAS_WEB_APP_URL ก่อนครับ', 'warning');
       }
 
-      // กรณีเชื่อมต่อ Apps Script จริง
+      Swal.fire({ title: 'กำลังโหลดข้อมูลจากฐานข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
       try {
-        const res = await fetch(`${GAS_WEB_APP_URL}?action=getInitialData&userId=${currentUser.userId}&role=${currentUser.role}`);
-        const data = await res.json();
-        equipmentList = data.equipment;
-        transactionsList = data.transactions;
-        renderEquipment(equipmentList);
-        renderTransactions();
-      } catch (err) {
-        console.error(err);
+        const url = `${GAS_WEB_APP_URL}?action=getInitialData&userId=${encodeURIComponent(currentUser.userId)}&role=${encodeURIComponent(currentUser.role)}`;
+        const response = await fetch(url);
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          equipmentList = result.equipment || [];
+          transactionsList = result.transactions || [];
+          renderEquipment(equipmentList);
+          renderTransactions();
+          Swal.close();
+        } else {
+          Swal.fire('เกิดข้อผิดพลาด', result.message || 'ไม่สามารถโหลดข้อมูลได้', 'error');
+        }
+      } catch (error) {
+        console.error(error);
+        Swal.fire('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้', 'ตรวจสอบการตั้งค่า Deploy Web App (Who has access: Anyone)', 'error');
       }
     }
 
-    // 4. แสดงรายการอุปกรณ์และระบบตะกร้า
+    // 4. แสดงรายการอุปกรณ์ & จัดการตะกร้า
     function renderEquipment(items) {
       const grid = document.getElementById('equipment-grid');
+      if (items.length === 0) {
+        grid.innerHTML = '<p class="col-span-full text-center text-slate-400 py-8">ไม่พบรายการอุปกรณ์</p>';
+        return;
+      }
+
       grid.innerHTML = items.map(item => `
         <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
           <div>
             <div class="flex justify-between items-start mb-2">
               <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-800">${item.Category}</span>
-              <span class="text-xs text-slate-500">📍 ${item.Location}</span>
+              <span class="text-xs text-slate-500">📍 ${item.Location || '-'}</span>
             </div>
             <h3 class="font-bold text-slate-800 text-base mb-1">${item.Item_Name}</h3>
-            <p class="text-sm text-slate-600">คงเหลือ: <span class="font-bold text-emerald-600">${item.Available_Stock}</span> ${item.Unit}</p>
+            <p class="text-sm text-slate-600">คงเหลือ: <span class="font-bold ${item.Available_Stock > 0 ? 'text-emerald-600' : 'text-rose-600'}">${item.Available_Stock}</span> ${item.Unit}</p>
           </div>
           ${currentUser.role !== 'Admin' ? `
             <button onclick="addToCart('${item.Item_ID}')" ${item.Available_Stock <= 0 ? 'disabled' : ''}
@@ -328,7 +306,7 @@
       const keyword = document.getElementById('search-input').value.toLowerCase();
       const cat = document.getElementById('category-filter').value;
       const filtered = equipmentList.filter(item => {
-        const matchName = item.Item_Name.toLowerCase().includes(keyword);
+        const matchName = String(item.Item_Name).toLowerCase().includes(keyword);
         const matchCat = (cat === 'ALL' || item.Category === cat);
         return matchName && matchCat;
       });
@@ -336,10 +314,10 @@
     }
 
     function addToCart(itemId) {
-      const item = equipmentList.find(i => i.Item_ID === itemId);
-      const existing = cart.find(c => c.Item_ID === itemId);
+      const item = equipmentList.find(i => String(i.Item_ID) === String(itemId));
+      const existing = cart.find(c => String(c.Item_ID) === String(itemId));
       if (existing) {
-        if (existing.qty < item.Available_Stock) existing.qty++;
+        if (existing.qty < Number(item.Available_Stock)) existing.qty++;
         else return Swal.fire('แจ้งเตือน', 'จำนวนเกินสต็อกที่มีอยู่', 'warning');
       } else {
         cart.push({ ...item, qty: 1 });
@@ -377,54 +355,69 @@
       const item = cart[idx];
       const newQty = item.qty + delta;
       if (newQty <= 0) cart.splice(idx, 1);
-      else if (newQty <= item.Available_Stock) item.qty = newQty;
+      else if (newQty <= Number(item.Available_Stock)) item.qty = newQty;
       document.getElementById('cart-count').innerText = cart.reduce((sum, i) => sum + i.qty, 0);
       if (cart.length === 0) closeCartModal();
       else openCartModal();
     }
 
+    // 5. ส่งคำขอยืมจริงไปยัง Google Apps Script API (POST: createBorrow)
     async function submitBorrowRequest(e) {
       e.preventDefault();
       const useDate = document.getElementById('borrow-use-date').value;
       const returnDate = document.getElementById('borrow-return-date').value;
-      const period = document.getElementById('borrow-period').value;
-      const note = document.getElementById('borrow-note').value;
+      const period = document.getElementById('borrow-period').value.trim();
+      const note = document.getElementById('borrow-note').value.trim();
 
       if (returnDate < useDate) {
         return Swal.fire('วันที่ไม่ถูกต้อง', 'วันที่กำหนดคืนต้องไม่ก่อนวันที่ต้องการใช้', 'warning');
       }
 
-      Swal.fire({ title: 'กำลังส่งคำขอยืม...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      Swal.fire({ title: 'กำลังส่งคำขอยืมไปยังระบบ...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
-      // จำลองการเพิ่มรายการลงใน State (หรือส่ง POST ไป Apps Script)
-      const newTx = {
-        Tx_ID: "TX-" + Math.floor(100000 + Math.random() * 900000),
-        User_ID: currentUser.userId || "U001",
-        Borrower_Name: currentUser.fullName,
-        Role: currentUser.role,
-        Class_Or_Dept: currentUser.classOrDept,
-        Use_Date: useDate,
-        Return_Date: returnDate,
-        Period: period,
-        Items_Summary: cart.map(c => `${c.Item_Name} (${c.qty} ${c.Unit})`).join(', '),
-        Status: "รออนุมัติ",
-        Before_Img_URL: "",
-        After_Img_URL: ""
+      const payload = {
+        action: 'createBorrow',
+        userId: currentUser.userId,
+        borrowerName: currentUser.fullName,
+        role: currentUser.role,
+        classOrDept: currentUser.classOrDept,
+        useDate: useDate,
+        returnDate: returnDate,
+        period: period,
+        itemsSummary: cart.map(c => `${c.Item_Name} (${c.qty} ${c.Unit})`).join(', '),
+        note: note,
+        cart: cart.map(c => ({ Item_ID: c.Item_ID, qty: c.qty }))
       };
 
-      transactionsList.unshift(newTx);
-      cart = [];
-      document.getElementById('cart-count').innerText = "0";
-      closeCartModal();
-      renderTransactions();
-      Swal.fire('ส่งคำขอสำเร็จ!', 'กรุณารอครูผู้ดูแลอุปกรณ์อนุมัติคำขอ', 'success').then(() => switchView('my-requests'));
+      try {
+        const response = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          cart = [];
+          document.getElementById('cart-count').innerText = "0";
+          document.getElementById('borrow-form').reset();
+          closeCartModal();
+          
+          await Swal.fire('ส่งคำขอสำเร็จ!', `รหัสการยืมของคุณคือ ${result.txId} กรุณารอครูผู้ดูแลอุปกรณ์อนุมัติ`, 'success');
+          await loadData();
+          switchView('my-requests');
+        } else {
+          Swal.fire('เกิดข้อผิดพลาด', result.message || 'ไม่สามารถส่งคำขอได้', 'error');
+        }
+      } catch (error) {
+        console.error(error);
+        Swal.fire('เกิดข้อผิดพลาดในการเชื่อมต่อ', 'ไม่สามารถส่งข้อมูลไปยัง Google Sheets ได้', 'error');
+      }
     }
 
-    // 5. แสดงรายการยืม-คืน และปุ่มอัปโหลดรูปภาพ (ก่อนใช้ / หลังใช้)
+    // 6. แสดงรายการยืม-คืน และปุ่มอัปโหลดรูปภาพ
     function renderTransactions() {
-      // สำหรับนักเรียนและคุณครู
       const myContainer = document.getElementById('my-transactions-list');
-      // นักเรียนเห็นเฉพาะรายการที่ยังไม่ปิดงาน (หรือทั้งหมดตามต้องการ) / คุณครูเห็นประวัติทั้งหมด
       const userTxs = transactionsList.filter(tx => 
         currentUser.role === 'Teacher' ? true : tx.Status !== 'คืนแล้ว'
       );
@@ -434,20 +427,21 @@
           <div class="flex flex-wrap justify-between items-start gap-2 border-b pb-3">
             <div>
               <span class="text-xs font-bold text-blue-900 bg-blue-50 px-2.5 py-1 rounded">${tx.Tx_ID}</span>
-              <span class="text-xs text-slate-500 ml-2">ใช้: ${tx.Use_Date} | คืน: ${tx.Return_Date} (${tx.Period})</span>
+              <span class="text-xs text-slate-500 ml-2">ใช้: ${formatDateDisplay(tx.Use_Date)} | คืน: ${formatDateDisplay(tx.Return_Date)} (${tx.Period})</span>
               <p class="font-semibold text-slate-800 mt-1.5">${tx.Items_Summary}</p>
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-semibold ${getStatusBadgeClass(tx.Status)}">${tx.Status}</span>
           </div>
 
-          <!-- ส่วนอัปโหลดหลักฐานรูปภาพก่อนใช้ และ หลังใช้ -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <!-- 1. รูปก่อนใช้งาน -->
             <div class="border rounded-lg p-3 bg-slate-50">
               <p class="text-xs font-bold text-slate-700 mb-2">1️⃣ รูปถ่ายอุปกรณ์ "ก่อนใช้งาน" (ตอนรับของ)</p>
               ${tx.Before_Img_URL ? `
-                <img src="${tx.Before_Img_URL}" class="w-full h-36 object-cover rounded-lg border">
-                <p class="text-xs text-emerald-600 font-medium mt-1">✅ บันทึกรูปก่อนใช้เรียบร้อย</p>
+                <a href="${tx.Before_Img_URL}" target="_blank">
+                  <img src="${tx.Before_Img_URL}" class="w-full h-36 object-cover rounded-lg border hover:opacity-90 transition">
+                </a>
+                <p class="text-xs text-emerald-600 font-medium mt-1">✅ บันทึกรูปก่อนใช้เรียบร้อย (คลิกที่รูปเพื่อขยาย)</p>
               ` : `
                 <button onclick="triggerPhotoUpload('${tx.Tx_ID}', 'BEFORE')" ${tx.Status !== 'อนุมัติแล้ว-รอรับของ' ? 'disabled' : ''}
                   class="w-full py-6 border-2 border-dashed rounded-lg text-xs font-medium flex flex-col items-center justify-center transition
@@ -462,8 +456,10 @@
             <div class="border rounded-lg p-3 bg-slate-50">
               <p class="text-xs font-bold text-slate-700 mb-2">2️⃣ รูปถ่ายอุปกรณ์ "หลังใช้งาน" (ก่อนส่งคืน)</p>
               ${tx.After_Img_URL ? `
-                <img src="${tx.After_Img_URL}" class="w-full h-36 object-cover rounded-lg border">
-                <p class="text-xs text-emerald-600 font-medium mt-1">✅ บันทึกรูปหลังใช้เรียบร้อย</p>
+                <a href="${tx.After_Img_URL}" target="_blank">
+                  <img src="${tx.After_Img_URL}" class="w-full h-36 object-cover rounded-lg border hover:opacity-90 transition">
+                </a>
+                <p class="text-xs text-emerald-600 font-medium mt-1">✅ บันทึกรูปหลังใช้เรียบร้อย (คลิกที่รูปเพื่อขยาย)</p>
               ` : `
                 <button onclick="triggerPhotoUpload('${tx.Tx_ID}', 'AFTER')" ${tx.Status !== 'กำลังใช้งาน' ? 'disabled' : ''}
                   class="w-full py-6 border-2 border-dashed rounded-lg text-xs font-medium flex flex-col items-center justify-center transition
@@ -477,19 +473,23 @@
         </div>
       `).join('');
 
-      // สำหรับ Admin (ครูผู้ดูแลอุปกรณ์)
       if (currentUser.role === 'Admin') {
         renderAdminPanel();
       }
     }
 
-    // 6. แสดงหน้าจอ Admin (อนุมัติคำขอ + ตรวจดูรูปเปรียบเทียบก่อน-หลัง + ยืนยันรับคืน)
+    // 7. แสดงหน้าจอ Admin
     function renderAdminPanel() {
       document.getElementById('stat-pending').innerText = transactionsList.filter(t => t.Status === 'รออนุมัติ').length + " รายการ";
       document.getElementById('stat-inuse').innerText = transactionsList.filter(t => t.Status === 'กำลังใช้งาน').length + " รายการ";
       document.getElementById('stat-returning').innerText = transactionsList.filter(t => t.Status === 'รอตรวจรับคืน').length + " รายการ";
 
       const adminContainer = document.getElementById('admin-transactions-list');
+      if (transactionsList.length === 0) {
+        adminContainer.innerHTML = '<p class="text-center text-slate-400 py-8">ยังไม่มีรายการในระบบ</p>';
+        return;
+      }
+
       adminContainer.innerHTML = transactionsList.map(tx => `
         <div class="border border-slate-200 rounded-xl p-4 space-y-3 bg-slate-50/50">
           <div class="flex flex-wrap justify-between items-start gap-2">
@@ -500,7 +500,8 @@
                 <span class="text-sm font-semibold text-slate-800">${tx.Borrower_Name} (${tx.Class_Or_Dept})</span>
               </div>
               <p class="text-sm text-slate-700 mt-1">📦 <b>รายการ:</b> ${tx.Items_Summary}</p>
-              <p class="text-xs text-slate-500">📅 ยืม: ${tx.Use_Date} | กำหนดคืน: ${tx.Return_Date} (${tx.Period})</p>
+              <p class="text-xs text-slate-500">📅 ยืม: ${formatDateDisplay(tx.Use_Date)} | กำหนดคืน: ${formatDateDisplay(tx.Return_Date)} (${tx.Period})</p>
+              ${tx.Staff_Note ? `<p class="text-xs text-slate-600 mt-0.5">📝 หมายเหตุ: ${tx.Staff_Note}</p>` : ''}
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-semibold ${getStatusBadgeClass(tx.Status)}">${tx.Status}</span>
           </div>
@@ -510,11 +511,11 @@
             <div class="grid grid-cols-2 gap-3 bg-white p-3 rounded-lg border">
               <div>
                 <p class="text-xs font-semibold text-slate-500 mb-1">รูปก่อนใช้งาน:</p>
-                ${tx.Before_Img_URL ? `<img src="${tx.Before_Img_URL}" class="h-32 w-full object-cover rounded border">` : '<span class="text-xs text-slate-400">- ยังไม่มีรูป -</span>'}
+                ${tx.Before_Img_URL ? `<a href="${tx.Before_Img_URL}" target="_blank"><img src="${tx.Before_Img_URL}" class="h-32 w-full object-cover rounded border"></a>` : '<span class="text-xs text-slate-400">- ยังไม่มีรูป -</span>'}
               </div>
               <div>
                 <p class="text-xs font-semibold text-slate-500 mb-1">รูปหลังใช้งาน:</p>
-                ${tx.After_Img_URL ? `<img src="${tx.After_Img_URL}" class="h-32 w-full object-cover rounded border">` : '<span class="text-xs text-slate-400">- ยังไม่มีรูป -</span>'}
+                ${tx.After_Img_URL ? `<a href="${tx.After_Img_URL}" target="_blank"><img src="${tx.After_Img_URL}" class="h-32 w-full object-cover rounded border"></a>` : '<span class="text-xs text-slate-400">- ยังไม่มีรูป -</span>'}
               </div>
             </div>
           ` : ''}
@@ -523,7 +524,7 @@
           <div class="flex justify-end gap-2 pt-2">
             ${tx.Status === 'รออนุมัติ' ? `
               <button onclick="adminUpdateStatus('${tx.Tx_ID}', 'ไม่อนุมัติ')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-semibold">❌ ปฏิเสธ</button>
-              <button onclick="adminUpdateStatus('${tx.Tx_ID}', 'อนุมัติแล้ว-รอรับของ')" class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-semibold">✅ อนุมัติการยืม</button>
+              <button onclick="adminUpdateStatus('${tx.Tx_ID}', 'อนุมัติแล้ว-รอรับของ')" class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-semibold">✅ อนุมัติการยืม (ตัดสต็อก)</button>
             ` : ''}
             ${tx.Status === 'รอตรวจรับคืน' ? `
               <button onclick="adminUpdateStatus('${tx.Tx_ID}', 'คืนแล้ว')" class="px-4 py-1.5 rounded-lg bg-blue-900 text-white hover:bg-blue-800 text-xs font-semibold">🛡️ ยืนยันรับคืนเข้าสต็อก</button>
@@ -533,16 +534,46 @@
       `).join('');
     }
 
-    function adminUpdateStatus(txId, newStatus) {
-      const tx = transactionsList.find(t => t.Tx_ID === txId);
-      if (tx) {
-        tx.Status = newStatus;
-        renderTransactions();
-        Swal.fire('อัปเดตสถานะสำเร็จ', `เปลี่ยนสถานะรายการ ${txId} เป็น "${newStatus}" แล้ว`, 'success');
+    // 8. อนุมัติ / ปฏิเสธ / ยืนยันรับคืน จริงผ่าน Apps Script API (POST: adminUpdateStatus)
+    async function adminUpdateStatus(txId, newStatus) {
+      const confirmResult = await Swal.fire({
+        title: 'ยืนยันการเปลี่ยนสถานะ?',
+        text: `ต้องการเปลี่ยนสถานะรายการ ${txId} เป็น "${newStatus}" ใช่หรือไม่?`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'ยืนยัน',
+        cancelButtonText: 'ยกเลิก'
+      });
+
+      if (!confirmResult.isConfirmed) return;
+
+      Swal.fire({ title: 'กำลังอัปเดตสถานะและสต็อก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+      try {
+        const response = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'adminUpdateStatus',
+            txId: txId,
+            newStatus: newStatus
+          })
+        });
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          await Swal.fire('อัปเดตสำเร็จ!', `เปลี่ยนสถานะเป็น "${newStatus}" เรียบร้อยแล้ว`, 'success');
+          await loadData();
+        } else {
+          Swal.fire('เกิดข้อผิดพลาด', result.message || 'ไม่สามารถอัปเดตสถานะได้', 'error');
+        }
+      } catch (error) {
+        console.error(error);
+        Swal.fire('เกิดข้อผิดพลาดในการเชื่อมต่อ', 'ไม่สามารถติดต่อ Google Apps Script ได้', 'error');
       }
     }
 
-    // 7. ระบบอัปโหลดและบีบอัดรูปภาพ (Client-side Compression)
+    // 9. อัปโหลดรูปภาพจริงไปยัง Google Drive ผ่าน Apps Script API (POST: uploadEvidence)
     function triggerPhotoUpload(txId, type) {
       activeUploadContext = { txId, type };
       document.getElementById('evidence-file-input').click();
@@ -552,42 +583,59 @@
       const file = event.target.files[0];
       if (!file || !activeUploadContext) return;
 
-      Swal.fire({ title: 'กำลังบีบอัดและอัปโหลดรูปภาพ...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      Swal.fire({ title: 'กำลังย่อขนาดและอัปโหลดรูปขึ้น Google Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
-      // ย่อขนาดรูปภาพด้วย Canvas ก่อนส่ง เพื่อไม่ให้เกินลิมิตของ Google Apps Script
       const reader = new FileReader();
       reader.onload = function(e) {
         const img = new Image();
-        img.onload = function() {
+        img.onload = async function() {
           const canvas = document.createElement('canvas');
-          const MAX_WIDTH = 800; // ย่อความกว้างสูงสุด 800px
-          const scaleSize = MAX_WIDTH / img.width;
-          canvas.width = MAX_WIDTH;
+          const MAX_WIDTH = 800;
+          const scaleSize = img.width > MAX_WIDTH ? (MAX_WIDTH / img.width) : 1;
+          canvas.width = img.width * scaleSize;
           canvas.height = img.height * scaleSize;
 
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const compressedBase64 = canvas.toDataURL('image/jpeg', 0.7); // คุณภาพ 70%
+          const compressedBase64 = canvas.toDataURL('image/jpeg', 0.7);
 
-          // อัปเดตข้อมูลในรายการ
-          const tx = transactionsList.find(t => t.Tx_ID === activeUploadContext.txId);
-          if (tx) {
-            if (activeUploadContext.type === 'BEFORE') {
-              tx.Before_Img_URL = compressedBase64;
-              tx.Status = 'กำลังใช้งาน';
+          try {
+            const response = await fetch(GAS_WEB_APP_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'uploadEvidence',
+                txId: activeUploadContext.txId,
+                type: activeUploadContext.type,
+                base64Image: compressedBase64
+              })
+            });
+            const result = await response.json();
+
+            if (result.status === 'success') {
+              await Swal.fire('อัปโหลดสำเร็จ!', 'บันทึกรูปภาพหลักฐานลง Google Drive เรียบร้อยแล้ว', 'success');
+              await loadData();
             } else {
-              tx.After_Img_URL = compressedBase64;
-              tx.Status = 'รอตรวจรับคืน';
+              Swal.fire('อัปโหลดไม่สำเร็จ', result.message || 'เกิดข้อผิดพลาดในการบันทึกรูป', 'error');
             }
+          } catch (error) {
+            console.error(error);
+            Swal.fire('เกิดข้อผิดพลาดในการเชื่อมต่อ', 'ไม่สามารถส่งไฟล์รูปภาพไปยัง Google Drive ได้', 'error');
+          } finally {
+            event.target.value = '';
           }
-
-          renderTransactions();
-          Swal.fire('อัปโหลดสำเร็จ!', 'บันทึกรูปภาพหลักฐานเรียบร้อยแล้ว', 'success');
-          event.target.value = ''; // รีเซ็ต input
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    function formatDateDisplay(dateStr) {
+      if (!dateStr) return '-';
+      if (String(dateStr).includes('T')) {
+        return String(dateStr).split('T')[0];
+      }
+      return dateStr;
     }
 
     function getStatusBadgeClass(status) {
