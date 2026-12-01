@@ -1,983 +1,299 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SciLab Mall · ระบบยืม-คืนอุปกรณ์วิทยาศาสตร์</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #f7f8fc;
-  --card: #ffffff;
-  --tx: #222938;
-  --mu: #7b849b;
-  --brand: #ff6b4a;       /* Coral-Orange สดใสสไตล์แอพช้อปปิ้ง */
-  --brand-soft: #fff0ed;
-  --brand-grad: linear-gradient(135deg, #ff7e5f 0%, #ff5263 100%);
-  --mint: #12b886;
-  --mint-soft: #e6fcf5;
-  --amber: #f59f00;
-  --amber-soft: #fff9db;
-  --rose: #fa5252;
-  --rose-soft: #fff5f5;
-  --border: #edf0f7;
-  --shadow-sm: 0 4px 14px rgba(34, 41, 56, 0.04);
-  --shadow-md: 0 10px 28px rgba(255, 107, 74, 0.14);
-  --shadow-lg: 0 20px 50px rgba(34, 41, 56, 0.08);
-  --radius-xl: 24px;
-  --radius-lg: 16px;
-  --radius-md: 12px;
-}
-
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--tx);
-  font-family: 'Kanit', system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.5;
-  padding-bottom: calc(95px + env(safe-area-inset-bottom));
-  min-height: 100vh;
-}
-
-/* Header สไตล์แอพช้อปปิ้ง */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
-}
-.header-inner {
-  max-width: 820px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.brand-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: var(--brand-grad);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  box-shadow: 0 6px 16px rgba(255, 90, 95, 0.28);
-}
-.brand-name b { font-size: 18px; font-weight: 700; display: block; line-height: 1.1; color: var(--tx); }
-.brand-name small { font-size: 11px; color: var(--brand); font-weight: 500; }
-
-.user-chip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #f3f5fa;
-  padding: 5px 10px 5px 12px;
-  border-radius: 99px;
-  font-size: 13px;
-  font-weight: 500;
-}
-.btn-exit {
-  background: #fff;
-  border: 1px solid #ffd8d8;
-  color: var(--rose);
-  border-radius: 99px;
-  padding: 3px 10px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: none;
-}
-
-/* Main Container */
-main { max-width: 820px; margin: 0 auto; padding: 16px; }
-
-/* Login Screen สุดหรูและน่ารัก */
-.login-wrap {
-  max-width: 420px;
-  margin: 24px auto;
-  position: relative;
-}
-.login-deco {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(45px);
-  z-index: -1;
-  opacity: 0.65;
-}
-.deco-1 { width: 180px; height: 180px; background: #ffd8cc; top: -20px; left: -20px; }
-.deco-2 { width: 200px; height: 200px; background: #d0ebff; bottom: -20px; right: -20px; }
-.login-card {
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid #ffffff;
-  border-radius: 28px;
-  padding: 32px 26px;
-  box-shadow: var(--shadow-lg);
-  text-align: center;
-}
-.mascot {
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 14px;
-  background: var(--brand-soft);
-  border-radius: 24px;
-  display: grid;
-  place-items: center;
-  font-size: 40px;
-  animation: floatMascot 3s ease-in-out infinite;
-  box-shadow: inset 0 0 0 2px #ffd8cf;
-}
-@keyframes floatMascot {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-6px) rotate(3deg); }
-}
-.login-card h1 { margin: 0 0 4px; font-size: 22px; font-weight: 700; }
-.login-card p { margin: 0 0 22px; font-size: 13.5px; color: var(--mu); }
-.field-group { text-align: left; margin-bottom: 14px; }
-.field-group label { display: block; font-size: 13px; font-weight: 500; color: var(--mu); margin-bottom: 5px; }
-
-/* Inputs & Buttons */
-input, select, textarea {
-  width: 100%;
-  padding: 12px 15px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-md);
-  background: #fafbfe;
-  color: var(--tx);
-  font: inherit;
-  font-size: 14.5px;
-  transition: all 0.2s;
-}
-input:focus, select:focus {
-  outline: none;
-  border-color: var(--brand);
-  background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(255, 107, 74, 0.12);
-}
-
-button {
-  font: inherit;
-  font-weight: 600;
-  font-size: 14.5px;
-  padding: 12px 20px;
-  border-radius: var(--radius-md);
-  border: none;
-  background: var(--brand-grad);
-  color: #ffffff;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  box-shadow: 0 6px 18px rgba(255, 90, 95, 0.25);
-  transition: transform 0.15s, box-shadow 0.2s;
-}
-button:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(255, 90, 95, 0.35); }
-button:active { transform: scale(0.96); }
-button.o {
-  background: #ffffff;
-  border: 1.5px solid #ffd5cc;
-  color: var(--brand);
-  box-shadow: none;
-}
-button.o:hover { background: var(--brand-soft); }
-button.mint {
-  background: linear-gradient(135deg, #20c997 0%, #0ca678 100%);
-  box-shadow: 0 6px 18px rgba(18, 184, 134, 0.25);
-}
-button.d {
-  background: var(--rose-soft);
-  color: var(--rose);
-  box-shadow: none;
-}
-button.sm { padding: 6px 12px; font-size: 12.5px; border-radius: 10px; }
-
-/* Banner & Search Bar สไตล์แอพช้อปปิ้ง */
-.shop-banner {
-  background: linear-gradient(135deg, #ff7e5f 0%, #ff5263 60%, #ff9a76 100%);
-  border-radius: var(--radius-xl);
-  padding: 18px 20px;
-  color: #fff;
-  margin-bottom: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: var(--shadow-md);
-  position: relative;
-  overflow: hidden;
-}
-.shop-banner h3 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
-.shop-banner p { margin: 0; font-size: 12.5px; opacity: 0.92; }
-.banner-icon { font-size: 44px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15)); }
-
-.search-row {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.search-box {
-  flex: 1;
-  position: relative;
-}
-.search-box input {
-  padding-left: 38px;
-  border-radius: 99px;
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-}
-.search-box::before {
-  content: '🔍';
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 14px;
-}
-
-/* Category Pills */
-.cats {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  margin-bottom: 14px;
-  scrollbar-width: none;
-}
-.cats::-webkit-scrollbar { display: none; }
-.cat-pill {
-  padding: 7px 14px;
-  border-radius: 99px;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  color: var(--mu);
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-}
-.cat-pill.active {
-  background: var(--brand);
-  color: #fff;
-  border-color: var(--brand);
-  font-weight: 600;
-}
-
-/* Product Grid (การ์ดสินค้าอุปกรณ์วิทยาศาสตร์) */
-.prod-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-@media (min-width: 640px) { .prod-grid { grid-template-columns: repeat(3, 1fr); } }
-
-.prod-card {
-  background: var(--card);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s, box-shadow 0.2s;
-  position: relative;
-}
-.prod-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px rgba(34, 41, 56, 0.08);
-}
-.prod-thumb {
-  height: 88px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #f8f9fd 0%, #eef2ff 100%);
-  display: grid;
-  place-items: center;
-  font-size: 38px;
-  margin-bottom: 10px;
-  position: relative;
-}
-.prod-badge {
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 99px;
-}
-.prod-title {
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 1.35;
-  margin-bottom: 4px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.prod-meta { font-size: 11.5px; color: var(--mu); margin-bottom: 10px; }
-.prod-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px dashed var(--border);
-}
-.btn-add-cart {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  padding: 0;
-  font-size: 18px;
-  box-shadow: 0 4px 10px rgba(255, 107, 74, 0.25);
-}
-.btn-add-cart:disabled {
-  background: #e2e8f0;
-  color: #94a3b8;
-  box-shadow: none;
-  cursor: not-allowed;
-}
-
-/* Floating Cart Bar (แถบตะกร้าด้านล่างคล้าย Shopee) */
-.floating-cart {
-  position: fixed;
-  bottom: 78px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 28px);
-  max-width: 560px;
-  background: #222938;
-  color: #fff;
-  border-radius: 99px;
-  padding: 8px 10px 8px 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 12px 30px rgba(34, 41, 56, 0.32);
-  z-index: 45;
-  animation: popUp 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-@keyframes popUp {
-  from { transform: translate(-50%, 20px) scale(0.95); opacity: 0; }
-  to { transform: translate(-50%, 0) scale(1); opacity: 1; }
-}
-.cart-badge {
-  background: var(--brand);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 99px;
-  margin-left: 6px;
-}
-
-/* General Cards & Tags */
-.card {
-  background: var(--card);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  padding: 16px;
-  margin-bottom: 12px;
-  box-shadow: var(--shadow-sm);
-}
-.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.sp { justify-content: space-between; }
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.mu { color: var(--mu); font-size: 13px; }
-.tag { font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 99px; }
-.tag.ok { background: var(--mint-soft); color: var(--mint); }
-.tag.warn { background: var(--amber-soft); color: var(--amber); }
-.tag.bad { background: var(--rose-soft); color: var(--rose); }
-
-/* Bottom Nav */
-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(16px);
-  border-top: 1px solid var(--border);
-  display: flex;
-  padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-  z-index: 50;
-}
-nav button {
-  flex: 1;
-  background: transparent;
-  color: var(--mu);
-  box-shadow: none;
-  padding: 6px 2px;
-  font-size: 12px;
-  font-weight: 500;
-  flex-direction: column;
-  gap: 2px;
-}
-nav button:hover { transform: none; color: var(--brand); }
-nav button.on { color: var(--brand); font-weight: 700; }
-
-/* Dialog / Bottom Sheet Cart Drawer */
-dialog {
-  border: none;
-  border-radius: 24px;
-  background: #ffffff;
-  color: var(--tx);
-  width: min(94vw, 480px);
-  padding: 22px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.22);
-}
-dialog::backdrop {
-  background: rgba(34, 41, 56, 0.45);
-  backdrop-filter: blur(4px);
-}
-
-#qr { width: 100%; max-width: 280px; margin: 10px auto; border-radius: 16px; overflow: hidden; }
-#toast {
-  position: fixed;
-  left: 50%;
-  top: 74px;
-  transform: translateX(-50%);
-  padding: 10px 20px;
-  border-radius: 99px;
-  background: #222938;
-  color: #fff;
-  font-size: 13.5px;
-  font-weight: 500;
-  display: none;
-  z-index: 99;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-}
-#toast.err { background: var(--rose); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบยืม-คืนอุปกรณ์วิทยาศาสตร์ | เข้าสู่ระบบ & ลงทะเบียน</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt -->
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    body { font-family: 'Prompt', sans-serif; }
+  </style>
 </head>
-<body>
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4">
 
-<header>
-  <div class="header-inner">
-    <div class="brand">
-      <div class="brand-badge">🧪</div>
-      <div class="brand-name">
-        <b>SciLab Mall</b>
-        <small>ช้อปอุปกรณ์วิทย์ · ยืมง่ายคืนไว</small>
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-slate-200">
+    <!-- Header -->
+    <div class="bg-blue-900 p-6 text-center text-white">
+      <div class="w-16 h-16 bg-blue-800 rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner">
+        <svg class="w-8 h-8 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+        </svg>
       </div>
+      <h1 class="text-xl font-bold tracking-wide">ระบบยืม-คืนอุปกรณ์วิทยาศาสตร์</h1>
+      <p class="text-blue-200 text-sm mt-1">กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</p>
     </div>
-    <div id="who"></div>
-  </div>
-</header>
 
-<main id="v"></main>
-<div id="cartBar"></div>
-<nav id="nav"></nav>
-<div id="toast" role="status"></div>
-<dialog id="dlg"></dialog>
+    <!-- Tab Switcher -->
+    <div class="flex border-b border-slate-200 bg-slate-50">
+      <button id="tab-login" onclick="switchTab('login')" class="w-1/2 py-3.5 text-sm font-semibold text-blue-900 border-b-2 border-blue-900 bg-white transition">
+        เข้าสู่ระบบ
+      </button>
+      <button id="tab-register" onclick="switchTab('register')" class="w-1/2 py-3.5 text-sm font-semibold text-slate-500 hover:text-blue-900 transition">
+        ลงทะเบียนใหม่
+      </button>
+    </div>
 
-<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-<script>
-const API = 'https://script.google.com/macros/s/AKfycbzR7hpj1aSAU54Sl_75C7kcMPzeorw45OTpCykmmuz0PSDUImPnK4_2Gu5fgllsa6fJRQ/exec';
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S = null, EQ = [], cart = [], tab = '', scanner = null, LOANS = [], selCat = 'all', qSearch = '';
-
-try { S = JSON.parse(localStorage.getItem('sess')); } catch (e) {}
-const isStaff = () => S.role !== 'student';
-
-const ST = {
-  borrowed: ['กำลังยืม', ''],
-  overdue: ['เลยกำหนด', 'bad'],
-  pending: ['รออนุมัติ', 'warn'],
-  returned: ['คืนแล้ว', 'ok'],
-  rejected: ['ไม่อนุมัติ', 'bad'],
-  available: ['พร้อมยืม', 'ok'],
-  maintenance: ['ซ่อมบำรุง', 'warn'],
-  damaged: ['ชำรุด', 'bad'],
-  disposed: ['จำหน่ายออก', 'bad']
-};
-const CAT_INFO = {
-  physics: { label: '⚡ ฟิสิกส์', icon: '🔭' },
-  chemistry: { label: '🧪 เคมี', icon: '⚗️' },
-  biology: { label: '🧬 ชีววิทยา', icon: '🔬' },
-  earth_space: { label: '🪐 โลกและอวกาศ', icon: '🌍' }
-};
-const tag = s => `<span class="tag ${(ST[s]||[])[1]||''}">${(ST[s]||[s])[0]}</span>`;
-
-async function api(action, data = {}) {
-  const r = await fetch(API, {
-    method: 'POST',
-    headers: {'Content-Type': 'text/plain'},
-    body: JSON.stringify({action, token: S && S.token, ...data})
-  });
-  const j = await r.json();
-  if (!j.ok) {
-    if (/หมดอายุ/.test(j.error)) logout();
-    throw new Error(j.error);
-  }
-  return j.data;
-}
-
-function toast(m, err) {
-  const t = $('#toast');
-  t.textContent = m;
-  t.className = err ? 'err' : '';
-  t.style.display = 'block';
-  clearTimeout(toast.t);
-  toast.t = setTimeout(() => t.style.display = 'none', 3200);
-}
-const run = fn => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message, 1); } };
-
-// ---------- หน้าเข้าสู่ระบบ (Login) ----------
-function logout() {
-  S = null;
-  try { localStorage.removeItem('sess'); } catch (e) {}
-  stopScan();
-  render();
-}
-
-function render() {
-  $('#who').innerHTML = S
-    ? `<div class="user-chip"><span>👋 ${esc(S.name)}</span><button class="btn-exit" onclick="logout()">ออก</button></div>`
-    : '';
-  $('#cartBar').innerHTML = '';
-
-  if (!S) {
-    $('#nav').innerHTML = '';
-    $('#v').innerHTML = `
-      <div class="login-wrap">
-        <div class="login-deco deco-1"></div>
-        <div class="login-deco deco-2"></div>
-        <div class="login-card">
-          <div class="mascot">🧸🔬</div>
-          <h1>ยินดีต้อนรับสู่ SciLab Mall</h1>
-          <p>เข้าสู่ระบบเพื่อเลือกยืมอุปกรณ์วิทยาศาสตร์เข้าตะกร้า</p>
-          <div class="field-group">
-            <label>รหัสประจำตัว (รหัสนักเรียน / รหัสครู)</label>
-            <input id="uid" autocomplete="username" inputmode="text" placeholder="เช่น 65001 หรือ U-01">
-          </div>
-          <div class="field-group">
-            <label>รหัสผ่าน PIN</label>
-            <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••">
-          </div>
-          <button style="width:100%;margin-top:10px;padding:14px;font-size:16px;border-radius:16px;" onclick="doLogin()">
-            เข้าสู่ระบบเลย ✨
-          </button>
-        </div>
-      </div>`;
-    return;
-  }
-
-  const T = S.role === 'student'
-    ? [['borrow', '🛍️ เลือกยืม'], ['mine', '📦 รายการของฉัน']]
-    : [['borrow', '🛍️ จ่าย/ยืม'], ['ret', '📥 รับคืน'], ['appr', '✅ อนุมัติ'], ['equip', '⚙️ คลังของ'], ['dash', '📊 ภาพรวม']]
-        .concat(S.role === 'admin' ? [['users', '👤 ผู้ใช้']] : []);
-
-  if (!tab || !T.some(t => t[0] === tab)) tab = T[0][0];
-  $('#nav').innerHTML = T.map(t => `<button class="${t[0] === tab ? 'on' : ''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
-  run(async () => {
-    if (!EQ.length) EQ = await api('listEquipment');
-    await VIEWS[tab]();
-  })();
-}
-
-const go = t => { stopScan(); tab = t; render(); };
-const doLogin = run(async () => {
-  S = await api('login', {user_id: $('#uid').value, pin: $('#pin').value});
-  Object.assign(S, S.user);
-  try { localStorage.setItem('sess', JSON.stringify(S)); } catch (e) {}
-  EQ = [];
-  render();
-});
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && !S) doLogin(); });
-
-// ---------- หน้าร้านค้าเลือกยืมอุปกรณ์ (สไตล์ Shopee) ----------
-function stopScan() { if (scanner) { scanner.stop().catch(() => {}); scanner = null; } }
-const toggleScan = run(async () => {
-  if (scanner) return stopScan();
-  scanner = new Html5Qrcode('qr');
-  await scanner.start({facingMode: 'environment'}, {fps: 10, qrbox: 210}, t => { addItem(t); }, () => {});
-});
-
-function addItem(id) {
-  id = String(id).trim();
-  const e = EQ.find(x => String(x.equipment_id) === id);
-  if (!e) return toast('ไม่พบอุปกรณ์รหัส ' + id, 1);
-  if (e.status !== 'available') return toast('อุปกรณ์นี้ไม่พร้อมให้ยืม', 1);
-
-  const c = cart.find(x => x.equipment_id === id);
-  if (c) {
-    if (e.item_type === 'consumable') {
-      if (c.quantity < (e.quantity_available || 99)) c.quantity++;
-      else return toast('เลือกครบจำนวนคงเหลือแล้ว', 1);
-    } else {
-      return toast('มีอุปกรณ์ชิ้นนี้ในตะกร้าแล้ว');
-    }
-  } else {
-    cart.push({equipment_id: id, name: e.name, item_type: e.item_type, quantity: 1, max: e.quantity_available || 1});
-  }
-  updateCartBar();
-  toast(`หยิบ "${e.name}" ใส่ตะกร้าแล้ว 🛒`);
-}
-
-function updateCartBar() {
-  const totalQty = cart.reduce((s, x) => s + x.quantity, 0);
-  if (!totalQty || tab !== 'borrow') {
-    $('#cartBar').innerHTML = '';
-    return;
-  }
-  $('#cartBar').innerHTML = `
-    <div class="floating-cart">
-      <div style="display:flex;align-items:center;cursor:pointer;" onclick="openCheckout()">
-        <span style="font-size:20px;margin-right:8px;">🛒</span>
-        <div>
-          <div style="font-size:13.5px;font-weight:600;">ตะกร้าอุปกรณ์ <span class="cart-badge">${totalQty} ชิ้น</span></div>
-          <div style="font-size:11px;opacity:0.8;">แตะเพื่อตรวจสอบรายการ</div>
-        </div>
-      </div>
-      <button style="border-radius:99px;padding:9px 18px;" onclick="openCheckout()">กดยืมเลย →</button>
-    </div>`;
-}
-
-async function vBorrow() {
-  $('#v').innerHTML = `
-    <div class="shop-banner">
+    <!-- Form 1: Login -->
+    <form id="form-login" onsubmit="handleLogin(event)" class="p-6 space-y-4">
       <div>
-        <h3>${isStaff() ? 'เคาน์เตอร์จ่ายอุปกรณ์ 🎁' : 'เลือกอุปกรณ์เข้าตะกร้า 🛍️'}</h3>
-        <p>กดปุ่ม + เพื่อหยิบใส่ตะกร้า หรือสแกน QR Code ที่ตัวอุปกรณ์</p>
+        <label class="block text-sm font-medium text-slate-700 mb-1">รหัสนักเรียน / ชื่อผู้ใช้งาน (Username)</label>
+        <input type="text" id="login-username" required placeholder="เช่น 65001 หรือ teacher.somchai"
+          class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-sm">
       </div>
-      <div class="banner-icon">🔬</div>
-    </div>
-
-    <div class="search-row">
-      <div class="search-box">
-        <input id="shopQ" value="${esc(qSearch)}" placeholder="ค้นหาชื่ออุปกรณ์, รหัส, ตู้เก็บ..." oninput="qSearch=this.value;drawCatalog()">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">รหัสผ่าน (Password)</label>
+        <input type="password" id="login-password" required placeholder="••••••••"
+          class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-sm">
       </div>
-      <button class="o" style="border-radius:99px;padding:0 16px;" onclick="toggleScan()">📷 สแกน QR</button>
-    </div>
-    <div id="qr"></div>
+      <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-2.5 rounded-lg shadow transition duration-200">
+        เข้าสู่ระบบ
+      </button>
+    </form>
 
-    <div class="cats">
-      <button class="cat-pill ${selCat==='all'?'active':''}" onclick="selCat='all';vBorrow()">✨ ทั้งหมด</button>
-      ${Object.entries(CAT_INFO).map(([k, v]) => `
-        <button class="cat-pill ${selCat===k?'active':''}" onclick="selCat='${k}';vBorrow()">${v.label}</button>
-      `).join('')}
-    </div>
-
-    <div class="prod-grid" id="catalog"></div>`;
-  drawCatalog();
-  updateCartBar();
-}
-
-function drawCatalog() {
-  const f = qSearch.trim().toLowerCase();
-  const list = EQ.filter(e =>
-    (selCat === 'all' || e.category === selCat) &&
-    (!f || (e.name + e.equipment_id + e.location).toLowerCase().includes(f))
-  );
-
-  $('#catalog').innerHTML = list.length ? list.map(e => {
-    const ok = e.status === 'available';
-    const catIcon = (CAT_INFO[e.category] || {}).icon || '🧪';
-    const inCart = cart.find(c => c.equipment_id === e.equipment_id);
-    return `
-      <div class="prod-card">
-        <div>
-          <div class="prod-thumb">
-            <span>${catIcon}</span>
-            <span class="prod-badge tag ${ok ? 'ok' : 'bad'}">${ok ? 'พร้อมยืม' : (ST[e.status]||[e.status])[0]}</span>
-          </div>
-          <div class="prod-title">${esc(e.name)}</div>
-          <div class="prod-meta">
-            รหัส ${esc(e.equipment_id)} · 📍 ${esc(e.location || 'ห้องวิทย์')}<br>
-            ${e.item_type === 'consumable' ? `คงเหลือ ${esc(e.quantity_available)} ${esc(e.unit || 'ชิ้น')}` : 'ครุภัณฑ์ (ยืม-คืน)'}
-          </div>
+    <!-- Form 2: Register (RBAC) -->
+    <form id="form-register" onsubmit="handleRegister(event)" class="p-6 space-y-4 hidden">
+      <!-- เลือกสิทธิ์ (Role Selection) -->
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1.5">ประเภทผู้ใช้งาน (สิทธิ์การใช้งาน)</label>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="cursor-pointer">
+            <input type="radio" name="role" value="Student" checked onchange="toggleRoleFields()" class="peer sr-only">
+            <div class="text-center py-2 px-2 rounded-lg border border-slate-300 peer-checked:bg-blue-50 peer-checked:border-blue-600 peer-checked:text-blue-900 text-xs font-medium transition">
+              👨‍🎓 นักเรียน
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="role" value="Teacher" onchange="toggleRoleFields()" class="peer sr-only">
+            <div class="text-center py-2 px-2 rounded-lg border border-slate-300 peer-checked:bg-blue-50 peer-checked:border-blue-600 peer-checked:text-blue-900 text-xs font-medium transition">
+              👩‍🏫 คุณครู
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="role" value="Admin" onchange="toggleRoleFields()" class="peer sr-only">
+            <div class="text-center py-2 px-2 rounded-lg border border-slate-300 peer-checked:bg-blue-50 peer-checked:border-blue-600 peer-checked:text-blue-900 text-xs font-medium transition">
+              🔬 ผู้ดูแลอุปกรณ์
+            </div>
+          </label>
         </div>
-        <div class="prod-footer">
-          <span style="font-size:12px;font-weight:600;color:${inCart ? 'var(--brand)' : 'var(--mu)'};">
-            ${inCart ? `ในตะกร้า (${inCart.quantity})` : (e.risk_level !== 'low' ? '⚠️ ต้องอนุมัติ' : '✨ ยืมได้ทันที')}
-          </span>
-          <button class="btn-add-cart" ${!ok ? 'disabled' : ''} onclick="addItem('${esc(e.equipment_id)}')">+</button>
-        </div>
-      </div>`;
-  }).join('') : `<div style="grid-column:1/-1;text-align:center;padding:30px;" class="mu">ไม่พบอุปกรณ์ที่ค้นหา 🥺</div>`;
-}
+      </div>
 
-// หน้าต่างตะกร้าสินค้า & ยืนยันการยืม (Checkout Modal)
-function openCheckout() {
-  if (!cart.length) return;
-  $('#dlg').innerHTML = `
-    <div class="row sp" style="margin-bottom:14px;">
-      <h2 style="margin:0;font-size:19px;">🛒 ตะกร้าอุปกรณ์ของฉัน</h2>
-      <button class="o sm" onclick="$('#dlg').close()">ปิด</button>
-    </div>
+      <!-- ชื่อ-นามสกุล -->
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อ - นามสกุล (พร้อมคำนำหน้า)</label>
+        <input type="text" id="reg-fullname" required placeholder="เช่น นายธนากร ใจดี"
+          class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+      </div>
 
-    <div id="checkoutItems" style="max-height:240px;overflow-y:auto;margin-bottom:14px;">
-      ${cart.map((c, i) => `
-        <div class="row sp" style="padding:10px 0;border-bottom:1px solid var(--border);">
-          <div style="flex:1;padding-right:8px;">
-            <b style="font-size:14px;">${esc(c.name)}</b>
-            <div class="mu" style="font-size:12px;">รหัส ${esc(c.equipment_id)}</div>
-          </div>
-          <div class="row">
-            ${c.item_type === 'consumable'
-              ? `<button class="o sm" onclick="chgQty(${i},-1)">-</button>
-                 <b style="min-width:20px;text-align:center;">${c.quantity}</b>
-                 <button class="o sm" onclick="chgQty(${i},1)">+</button>`
-              : '<span class="tag ok">1 ชิ้น</span>'}
-            <button class="d sm" onclick="cart.splice(${i},1);cart.length?openCheckout():($('#dlg').close(),updateCartBar(),drawCatalog())">ลบ</button>
-          </div>
-        </div>`).join('')}
-    </div>
+      <!-- ช่องกรอกเฉพาะ Role -->
+      <div id="field-student">
+        <label class="block text-sm font-medium text-slate-700 mb-1">ระดับชั้น / ห้องเรียน</label>
+        <input type="text" id="reg-classroom" placeholder="เช่น ม.5/1"
+          class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+      </div>
 
-    <div style="background:#f8f9fd;padding:12px;border-radius:14px;margin-bottom:14px;">
-      ${isStaff() ? '<label style="font-size:12.5px;color:var(--mu);">รหัสผู้ยืม (นักเรียน / ครู) *</label><input id="bid" placeholder="ระบุรหัสผู้ยืม" style="margin-bottom:8px;">' : ''}
-      <div class="grid-2">
+      <div id="field-teacher" class="hidden space-y-3">
         <div>
-          <label style="font-size:12.5px;color:var(--mu);">กำหนดวันส่งคืน</label>
-          <input id="due" type="date">
+          <label class="block text-sm font-medium text-slate-700 mb-1">สาขาวิชาที่สอน</label>
+          <select id="reg-department" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 outline-none text-sm bg-white">
+            <option value="ฟิสิกส์">สาขาฟิสิกส์</option>
+            <option value="เคมี">สาขาเคมี</option>
+            <option value="ชีววิทยา">สาขาชีววิทยา</option>
+            <option value="วิทยาศาสตร์ทั่วไป">วิทยาศาสตร์ทั่วไป / โลกและดาราศาสตร์</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- รหัสลับยืนยันตัวตน (เฉพาะคุณครูและผู้ดูแลอุปกรณ์) -->
+      <div id="field-secret-code" class="hidden">
+        <label class="block text-sm font-medium text-amber-700 mb-1">รหัสยืนยันสิทธิ์บุคลากร (ติดต่อห้องพักครูวิทย์)</label>
+        <input type="password" id="reg-secret" placeholder="กรอกรหัสยืนยันสิทธิ์"
+          class="w-full px-3.5 py-2 rounded-lg border border-amber-300 bg-amber-50 focus:ring-2 focus:ring-amber-500 outline-none text-sm">
+      </div>
+
+      <!-- Username & Password -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label id="label-username" class="block text-sm font-medium text-slate-700 mb-1">รหัสนักเรียน (Username)</label>
+          <input type="text" id="reg-username" required placeholder="เช่น 65001"
+            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 outline-none text-sm">
         </div>
         <div>
-          <label style="font-size:12.5px;color:var(--mu);">รายวิชา / กิจกรรม</label>
-          <input id="sub" placeholder="เช่น เคมี ม.5">
+          <label class="block text-sm font-medium text-slate-700 mb-1">เบอร์โทรศัพท์ติดต่อ</label>
+          <input type="tel" id="reg-phone" required placeholder="08X-XXX-XXXX"
+            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 outline-none text-sm">
         </div>
       </div>
-      <label style="font-size:12.5px;color:var(--mu);display:block;margin-top:8px;">ชื่อกลุ่ม / โต๊ะปฏิบัติการ (ถ้ามี)</label>
-      <input id="grp" placeholder="เช่น กลุ่มที่ 1">
-    </div>
 
-    <button style="width:100%;padding:14px;font-size:15.5px;border-radius:14px;" onclick="submitLoan()">
-      ${isStaff() ? '💾 ยืนยันการจ่ายอุปกรณ์' : '🚀 ยืนยันคำสั่งยืมอุปกรณ์'}
-    </button>`;
-  $('#dlg').showModal();
-}
-
-function chgQty(idx, delta) {
-  const item = cart[idx];
-  const next = item.quantity + delta;
-  if (next <= 0) cart.splice(idx, 1);
-  else if (next <= item.max) item.quantity = next;
-  else return toast('เกินจำนวนที่มีในคลัง', 1);
-
-  updateCartBar();
-  drawCatalog();
-  if (cart.length) openCheckout();
-  else $('#dlg').close();
-}
-
-const submitLoan = run(async () => {
-  const r = await api('createLoan', {
-    borrower_id: $('#bid') ? $('#bid').value : '',
-    items: cart,
-    due_date: $('#due').value,
-    group_name: $('#grp').value,
-    subject: $('#sub').value
-  });
-  $('#dlg').close();
-  toast(r.status === 'pending' ? 'ส่งคำขอยืมแล้ว รอครูอนุมัตินะคะ ⏳' : 'ทำรายการยืมสำเร็จเรียบร้อย 🎉');
-  cart = [];
-  EQ = [];
-  stopScan();
-  render();
-});
-
-// ---------- ประวัติการยืม / รับคืน / อนุมัติ ----------
-const loanCard = (l, act = '') => `
-  <div class="card">
-    <div class="row sp" style="margin-bottom:6px;">
-      <b>🧾 ${esc(l.loan_id)} · ${esc(l.borrower_name || l.borrower_id)}</b>
-      ${tag(l.overdue ? 'overdue' : l.status)}
-    </div>
-    <div class="mu" style="margin-bottom:8px;">
-      ยืม: ${esc(l.borrow_date)} · คืน: <b>${esc(l.due_date)}</b>
-      ${l.subject ? ' · ' + esc(l.subject) : ''}
-      ${l.group_name ? ' · กลุ่ม ' + esc(l.group_name) : ''}
-    </div>
-    <div style="background:#f8f9fd;padding:10px 12px;border-radius:12px;">
-      ${l.items.map(i => `
-        <div class="row sp" style="padding:4px 0;">
-          <span>🔹 ${esc(i.name)} <b>×${esc(i.quantity)}</b></span>
-          <span>
-            ${i.returned_at ? '<span class="tag ok">คืนแล้ว</span>' : ''}
-            ${act === 'ret' && !i.returned_at ? retCtl(i) : ''}
-          </span>
-        </div>`).join('')}
-    </div>
-    ${act === 'ret' ? `<button class="mint" style="width:100%;margin-top:10px;" onclick="doReturn('${l.loan_id}')">📥 ยืนยันรับคืนครบถ้วน</button>` : ''}
-    ${act === 'appr' ? `
-      <div class="grid-2" style="margin-top:10px;">
-        <button class="mint" onclick="doAppr('${l.loan_id}',true)">✅ อนุมัติ</button>
-        <button class="d" onclick="doAppr('${l.loan_id}',false)">❌ ไม่อนุมัติ</button>
-      </div>` : ''}
-  </div>`;
-
-const retCtl = i => `
-  <div class="row">
-    <select id="c_${i.loan_item_id}" style="width:auto;padding:4px 8px;font-size:12.5px;">
-      <option value="good">สภาพดี</option>
-      <option value="damaged">ชำรุด</option>
-      <option value="lost">สูญหาย</option>
-    </select>
-    ${i.item_type === 'consumable' ? `<input id="q_${i.loan_item_id}" type="number" min="0" value="0" style="width:65px;padding:4px 6px;font-size:12.5px;">` : ''}
-  </div>`;
-
-async function vMine() {
-  const L = await api('myLoans');
-  $('#v').innerHTML = `<h2 style="margin:4px 0 14px;font-size:19px;">📦 รายการยืมของฉัน</h2>` +
-    (L.length ? L.map(l => loanCard(l)).join('') : '<div class="card" style="text-align:center;padding:30px;"><p class="mu">ยังไม่มีประวัติการยืม ลองเลือกอุปกรณ์ใส่ตะกร้าดูสิคะ 🛍️</p></div>');
-}
-
-async function vRet() {
-  LOANS = await api('listLoans', {status: 'active'});
-  $('#v').innerHTML = `<h2 style="margin:4px 0 12px;font-size:19px;">📥 รับคืนอุปกรณ์</h2>
-    <input id="f" placeholder="🔍 ค้นหารหัสหรือชื่อผู้ยืม..." oninput="drawRet()" style="margin-bottom:12px;">
-    <div id="list"></div>`;
-  drawRet();
-}
-function drawRet() {
-  const f = $('#f').value.trim().toLowerCase();
-  const L = LOANS.filter(l => !f || (l.borrower_id + l.borrower_name + l.loan_id).toLowerCase().includes(f));
-  $('#list').innerHTML = L.length ? L.map(l => loanCard(l, 'ret')).join('') : '<p class="mu" style="text-align:center;">ไม่มีรายการค้างคืน 🎉</p>';
-}
-const doReturn = run(async id => {
-  const l = LOANS.find(x => x.loan_id === id);
-  const items = l.items.filter(i => !i.returned_at).map(i => ({
-    loan_item_id: i.loan_item_id,
-    condition_in: $('#c_' + i.loan_item_id).value,
-    returned_qty: $('#q_' + i.loan_item_id) ? +$('#q_' + i.loan_item_id).value : undefined
-  }));
-  await api('returnLoan', {loan_id: id, items});
-  toast('รับคืนอุปกรณ์เรียบร้อยแล้ว ✨');
-  EQ = []; render();
-});
-
-async function vAppr() {
-  LOANS = await api('listLoans', {status: 'pending'});
-  $('#v').innerHTML = `<h2 style="margin:4px 0 12px;font-size:19px;">✅ คำขอรออนุมัติ (${LOANS.length})</h2>` +
-    (LOANS.length ? LOANS.map(l => loanCard(l, 'appr')).join('') : '<div class="card" style="text-align:center;padding:24px;"><p class="mu">ไม่มีคำขอรออนุมัติในขณะนี้ 🌸</p></div>');
-}
-const doAppr = run(async (id, ok) => {
-  await api('approveLoan', {loan_id: id, approve: ok});
-  toast(ok ? 'อนุมัติคำขอแล้ว ✅' : 'ปฏิเสธคำขอแล้ว');
-  EQ = []; render();
-});
-
-// ---------- จัดการคลังอุปกรณ์ (สำหรับเจ้าหน้าที่/ครู) ----------
-async function vEquip() {
-  $('#v').innerHTML = `
-    <div class="row sp" style="margin:4px 0 12px;">
-      <h2 style="margin:0;font-size:19px;">⚙️ จัดการคลังอุปกรณ์</h2>
-      <button class="sm" onclick="editEq()">+ เพิ่มอุปกรณ์</button>
-    </div>
-    <input id="f" placeholder="🔍 ค้นหาชื่อ/รหัส/ที่เก็บ..." oninput="drawEq()" style="margin-bottom:12px;">
-    <div id="list"></div>`;
-  drawEq();
-}
-function drawEq() {
-  const f = $('#f').value.trim().toLowerCase();
-  const L = EQ.filter(e => !f || (e.name + e.equipment_id + e.location).toLowerCase().includes(f));
-  $('#list').innerHTML = L.map(e => `
-    <div class="card">
-      <div class="row sp">
-        <b>${esc(e.name)}</b>
-        ${tag(e.status)}
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">ตั้งรหัสผ่าน (Password)</label>
+        <input type="password" id="reg-password" required minlength="4" placeholder="อย่างน้อย 4 ตัวอักษร"
+          class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 outline-none text-sm">
       </div>
-      <div class="row sp" style="margin-top:6px;">
-        <span class="mu">${esc(e.equipment_id)} · 📍 ${esc(e.location || '-')} · ${e.item_type === 'consumable' ? `เหลือ ${e.quantity_available} ${e.unit||''}` : 'ครุภัณฑ์'}</span>
-        <button class="o sm" onclick="editEq('${esc(e.equipment_id)}')">แก้ไข</button>
-      </div>
-    </div>`).join('') || '<p class="mu">ไม่พบอุปกรณ์</p>';
-}
-function editEq(id) {
-  const e = EQ.find(x => x.equipment_id === id) || {item_type: 'durable', status: 'available', risk_level: 'low', category: 'physics'};
-  const sel = (k, o) => `<select id="e_${k}">${o.map(([v, t]) => `<option value="${v}" ${e[k] === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
-  $('#dlg').innerHTML = `
-    <h2 style="margin-top:0;">${id ? '✏️ แก้ไขอุปกรณ์' : '➕ เพิ่มอุปกรณ์ใหม่'}</h2>
-    <label class="mu">ชื่ออุปกรณ์</label><input id="e_name" value="${esc(e.name)}">
-    <label class="mu">รหัส (ว่าง = สร้างอัตโนมัติ)</label><input id="e_id" value="${esc(e.equipment_id)}" ${id ? 'disabled' : ''}>
-    <div class="grid-2" style="margin-top:8px;">
-      <div><label class="mu">หมวด</label>${sel('category', [['physics','ฟิสิกส์'],['chemistry','เคมี'],['biology','ชีววิทยา'],['earth_space','โลกและอวกาศ']])}</div>
-      <div><label class="mu">ประเภท</label>${sel('item_type', [['durable','ครุภัณฑ์'],['consumable','วัสดุสิ้นเปลือง']])}</div>
-      <div><label class="mu">สถานะ</label>${sel('status', [['available','พร้อมยืม'],['maintenance','ซ่อมบำรุง'],['damaged','ชำรุด'],['disposed','จำหน่ายออก']])}</div>
-      <div><label class="mu">ความเสี่ยง</label>${sel('risk_level', [['low','ต่ำ'],['medium','ปานกลาง'],['high','สูง']])}</div>
-      <div><label class="mu">จำนวนทั้งหมด</label><input id="e_qt" type="number" min="0" value="${esc(e.quantity_total ?? '')}"></div>
-      <div><label class="mu">คงเหลือ</label><input id="e_qa" type="number" min="0" value="${esc(e.quantity_available ?? '')}"></div>
-      <div><label class="mu">เตือนขั้นต่ำ</label><input id="e_min" type="number" min="0" value="${esc(e.min_stock ?? '')}"></div>
-      <div><label class="mu">หน่วยนับ</label><input id="e_unit" value="${esc(e.unit)}"></div>
-    </div>
-    <label class="mu">ตำแหน่งจัดเก็บ</label><input id="e_loc" value="${esc(e.location)}">
-    <label class="row" style="margin-top:10px;cursor:pointer;">
-      <input type="checkbox" id="e_ap" style="width:auto;" ${String(e.requires_approval).toUpperCase() === 'TRUE' ? 'checked' : ''}> ต้องให้ครูอนุมัติก่อนยืม
-    </label>
-    <div class="grid-2" style="margin-top:16px;">
-      <button onclick="saveEq('${esc(id || '')}')">บันทึก</button>
-      <button class="o" onclick="$('#dlg').close()">ยกเลิก</button>
-    </div>`;
-  $('#dlg').showModal();
-}
-const saveEq = run(async id => {
-  const v = k => $('#e_' + k).value;
-  await api('saveEquipment', {item: {
-    equipment_id: id || $('#e_id').value, name: v('name'), category: v('category'), item_type: v('item_type'),
-    status: v('status'), risk_level: v('risk_level'), quantity_total: v('qt'), quantity_available: v('qa'),
-    min_stock: v('min'), unit: v('unit'), location: v('loc'), requires_approval: $('#e_ap').checked
-  }});
-  $('#dlg').close(); toast('บันทึกเรียบร้อย ✨'); EQ = []; render();
-});
 
-// ---------- ภาพรวม & ผู้ใช้ ----------
-async function vDash() {
-  const d = await api('dashboard'), b = d.equipmentByStatus;
-  $('#v').innerHTML = `
-    <h2 style="margin:4px 0 12px;font-size:19px;">📊 ภาพรวมระบบ</h2>
-    <div class="grid-2" style="margin-bottom:16px;">
-      <div class="card"><div class="mu">📦 อุปกรณ์ทั้งหมด</div><b style="font-size:26px;color:var(--brand);">${d.total}</b></div>
-      <div class="card"><div class="mu">🧪 กำลังถูกยืม</div><b style="font-size:26px;color:var(--mint);">${d.borrowed}</b></div>
-      <div class="card"><div class="mu">⏳ รออนุมัติ</div><b style="font-size:26px;color:var(--amber);">${d.pending}</b></div>
-      <div class="card"><div class="mu">🛠️ ชำรุด/ซ่อม</div><b style="font-size:26px;color:var(--rose);">${(b.damaged || 0) + (b.maintenance || 0)}</b></div>
-    </div>
-    <h3 style="font-size:16px;">⚠️ รายการค้างคืน (${d.overdue.length})</h3>
-    ${d.overdue.map(l => loanCard(l)).join('') || '<p class="mu">ไม่มีรายการค้างคืน 🎉</p>'}
-    <h3 style="font-size:16px;">📉 วัสดุใกล้หมด</h3>
-    ${d.lowStock.map(e => `<div class="card">${esc(e.name)} — เหลือ ${esc(e.quantity_available)} (เกณฑ์ ${esc(e.min_stock)})</div>`).join('') || '<p class="mu">ยังไม่มีรายการ</p>'}`;
-}
+      <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg shadow transition duration-200">
+        ยืนยันการลงทะเบียน
+      </button>
+    </form>
+  </div>
 
-async function vUsers() {
-  const U = await api('listUsers');
-  $('#v').innerHTML = `
-    <h2 style="margin:4px 0 12px;font-size:19px;">👤 จัดการผู้ใช้งาน</h2>
-    <div class="card">
-      <div class="grid-2">
-        <div><label class="mu">รหัสผู้ใช้</label><input id="u_id"></div>
-        <div><label class="mu">ชื่อ-สกุล</label><input id="u_n"></div>
-        <div><label class="mu">บทบาท</label><select id="u_r"><option value="student">นักเรียน</option><option value="teacher">ครู</option><option value="staff">เจ้าหน้าที่</option><option value="admin">ผู้ดูแลระบบ</option></select></div>
-        <div><label class="mu">ห้อง/ชั้น</label><input id="u_c"></div>
-        <div><label class="mu">PIN (ตั้งใหม่)</label><input id="u_p" inputmode="numeric"></div>
-      </div>
-      <button style="width:100%;margin-top:12px;" onclick="saveU()">บันทึกผู้ใช้</button>
-    </div>
-    ${U.map(u => `<div class="card row sp"><span><b>${esc(u.full_name)}</b> <span class="mu">${esc(u.user_id)} · ${esc(u.role)}</span></span><button class="o sm" onclick="fillU('${esc(u.user_id)}','${esc(u.full_name)}','${esc(u.role)}','${esc(u.class_room)}')">แก้ไข</button></div>`).join('')}`;
-}
-const fillU = (i, n, r, c) => { $('#u_id').value = i; $('#u_n').value = n; $('#u_r').value = r; $('#u_c').value = c; scrollTo({top: 0, behavior: 'smooth'}); };
-const saveU = run(async () => {
-  await api('saveUser', {item: {user_id: $('#u_id').value, full_name: $('#u_n').value, role: $('#u_r').value, class_room: $('#u_c').value, pin: $('#u_p').value}});
-  toast('บันทึกผู้ใช้แล้ว ✨'); render();
-});
+  <script>
+    // URL ของ Google Apps Script Web App (นำมาใส่หลังจาก Deploy Backend)
+    const GAS_WEB_APP_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
 
-const VIEWS = {borrow: vBorrow, mine: vMine, ret: vRet, appr: vAppr, equip: vEquip, dash: vDash, users: vUsers};
-render();
-</script>
+    // สลับ Tab Login / Register
+    function switchTab(tab) {
+      const loginForm = document.getElementById('form-login');
+      const regForm = document.getElementById('form-register');
+      const tabLogin = document.getElementById('tab-login');
+      const tabReg = document.getElementById('tab-register');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        tabLogin.className = "w-1/2 py-3.5 text-sm font-semibold text-blue-900 border-b-2 border-blue-900 bg-white transition";
+        tabReg.className = "w-1/2 py-3.5 text-sm font-semibold text-slate-500 hover:text-blue-900 transition";
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        tabReg.className = "w-1/2 py-3.5 text-sm font-semibold text-blue-900 border-b-2 border-blue-900 bg-white transition";
+        tabLogin.className = "w-1/2 py-3.5 text-sm font-semibold text-slate-500 hover:text-blue-900 transition";
+      }
+    }
+
+    // เปลี่ยนฟิลด์ตามสิทธิ์ (RBAC)
+    function toggleRoleFields() {
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const fieldStudent = document.getElementById('field-student');
+      const fieldTeacher = document.getElementById('field-teacher');
+      const fieldSecret = document.getElementById('field-secret-code');
+      const labelUsername = document.getElementById('label-username');
+      const inputUsername = document.getElementById('reg-username');
+
+      if (role === 'Student') {
+        fieldStudent.classList.remove('hidden');
+        fieldTeacher.classList.add('hidden');
+        fieldSecret.classList.add('hidden');
+        labelUsername.innerText = "รหัสนักเรียน (Username)";
+        inputUsername.placeholder = "เช่น 65001";
+      } else if (role === 'Teacher') {
+        fieldStudent.classList.add('hidden');
+        fieldTeacher.classList.remove('hidden');
+        fieldSecret.classList.remove('hidden');
+        labelUsername.innerText = "ชื่อผู้ใช้งาน (Username)";
+        inputUsername.placeholder = "เช่น kru.somchai";
+      } else if (role === 'Admin') {
+        fieldStudent.classList.add('hidden');
+        fieldTeacher.classList.add('hidden');
+        fieldSecret.classList.remove('hidden');
+        labelUsername.innerText = "ชื่อผู้ใช้งาน (Admin ID)";
+        inputUsername.placeholder = "เช่น lab.admin";
+      }
+    }
+
+    // จัดการการลงทะเบียน
+    async function handleRegister(e) {
+      e.preventDefault();
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const fullName = document.getElementById('reg-fullname').value.trim();
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const phone = document.getElementById('reg-phone').value.trim();
+      const secretCode = document.getElementById('reg-secret').value.trim();
+      
+      let classOrDept = "";
+      if (role === 'Student') {
+        classOrDept = document.getElementById('reg-classroom').value.trim();
+        if (!classOrDept) return Swal.fire('แจ้งเตือน', 'กรุณาระบุระดับชั้น/ห้องเรียน', 'warning');
+      } else if (role === 'Teacher') {
+        classOrDept = document.getElementById('reg-department').value;
+      } else {
+        classOrDept = "เจ้าหน้าที่ดูแลอุปกรณ์";
+      }
+
+      // ตรวจสอบรหัสลับเบื้องต้นฝั่ง Client (ควรไปตรวจซ้ำที่ Apps Script ด้วย)
+      if ((role === 'Teacher' || role === 'Admin') && !secretCode) {
+        return Swal.fire('แจ้งเตือน', 'กรุณากรอกรหัสยืนยันสิทธิ์บุคลากร', 'warning');
+      }
+
+      Swal.fire({ title: 'กำลังบันทึกข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+      const payload = {
+        action: 'register',
+        role: role,
+        fullName: fullName,
+        username: username,
+        password: password,
+        classOrDept: classOrDept,
+        phone: phone,
+        secretCode: secretCode
+      };
+
+      try {
+        // ส่งข้อมูลแบบ text/plain เพื่อเลี่ยงปัญหา CORS ของ Google Apps Script
+        const response = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          Swal.fire('ลงทะเบียนสำเร็จ!', 'คุณสามารถเข้าสู่ระบบได้ทันที', 'success').then(() => {
+            document.getElementById('form-register').reset();
+            switchTab('login');
+          });
+        } else {
+          Swal.fire('ไม่สามารถลงทะเบียนได้', result.message, 'error');
+        }
+      } catch (error) {
+        // กรณียังไม่ได้ต่อ URL จริง ให้แสดงตัวอย่างการทำงาน
+        console.error(error);
+        Swal.fire('พร้อมเชื่อมต่อ Backend', 'โค้ดหน้าเว็บพร้อมแล้ว นำ URL ของ Apps Script มาใส่ในตัวแปร GAS_WEB_APP_URL เพื่อใช้งานจริงได้เลย', 'info');
+      }
+    }
+
+    // จัดการการเข้าสู่ระบบ และแยกหน้า Dashboard ตามสิทธิ์ RBAC
+    async function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      Swal.fire({ title: 'กำลังตรวจสอบสิทธิ์...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+      try {
+        const response = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'login', username, password })
+        });
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          // บันทึก Session ผู้ใช้งานลงใน LocalStorage
+          localStorage.setItem('sci_lab_user', JSON.stringify(result.user));
+          
+          Swal.fire({
+            icon: 'success',
+            title: `ยินดีต้อนรับ ${result.user.fullName}`,
+            text: `สิทธิ์การใช้งาน: ${result.user.role}`,
+            timer: 1500,
+            showConfirmButton: false
+          }).then(() => {
+            // ส่งไปยังหน้าหลัก (ระบบจะแสดงเมนูตาม Role ที่เก็บใน localStorage)
+            window.location.href = 'dashboard.html';
+          });
+        } else {
+          Swal.fire('เข้าสู่ระบบไม่สำเร็จ', result.message, 'error');
+        }
+      } catch (error) {
+        Swal.fire('แจ้งเตือน', 'กรุณาเชื่อมต่อ URL ของ Google Apps Script ก่อนทดสอบเข้าสู่ระบบ', 'info');
+      }
+    }
+  </script>
 </body>
 </html>
